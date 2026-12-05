@@ -357,11 +357,7 @@ get_header(); ?>
               <i class="ph-fill ph-play text-xs"></i>
             </span>
           </div>
-          <div class="px-1 space-y-1">
-            <div class="flex items-center justify-between text-xs font-black uppercase tracking-wider text-sky-300">
-              <span>HISTORIA MDP</span>
-              <i class="ph-bold ph-arrow-up-right opacity-70 group-hover:opacity-100"></i>
-            </div>
+          <div class="px-1">
             <p class="text-xs font-bold text-white line-clamp-2">
               ✨ Joya marplatense: mención a La 97! junto a @alfajoresmarplatenses.
             </p>
@@ -376,11 +372,7 @@ get_header(); ?>
               alt="Publicación de @la97siempre con @tutedelacroix"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
-          <div class="px-1 space-y-1">
-            <div class="flex items-center justify-between text-xs font-black uppercase tracking-wider text-sky-300">
-              <span>ENTREVISTAS</span>
-              <i class="ph-bold ph-arrow-up-right opacity-70 group-hover:opacity-100"></i>
-            </div>
+          <div class="px-1">
             <p class="text-xs font-bold text-white line-clamp-2">
               Novedades y contenido exclusivo junto a @tutedelacroix en La 97! 🎶
             </p>
@@ -395,11 +387,7 @@ get_header(); ?>
               alt="La 97! en Mar del Plata"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
-          <div class="px-1 space-y-1">
-            <div class="flex items-center justify-between text-xs font-black uppercase tracking-wider text-sky-300">
-              <span>MAR DEL PLATA</span>
-              <i class="ph-bold ph-arrow-up-right opacity-70 group-hover:opacity-100"></i>
-            </div>
+          <div class="px-1">
             <p class="text-xs font-bold text-white line-clamp-2">
               Presencia y comunidad en cada rincón de la ciudad. @la97siempre 🌊
             </p>
@@ -414,11 +402,7 @@ get_header(); ?>
               alt="Taylor Swift en los CMA Awards - La 97!"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
-          <div class="px-1 space-y-1">
-            <div class="flex items-center justify-between text-xs font-black uppercase tracking-wider text-sky-300">
-              <span>MÚSICA</span>
-              <i class="ph-bold ph-arrow-up-right opacity-70 group-hover:opacity-100"></i>
-            </div>
+          <div class="px-1">
             <p class="text-xs font-bold text-white line-clamp-2">
               ¡Taylor Swift y una noche para la historia en los CMA Awards! 🤠✨
             </p>
