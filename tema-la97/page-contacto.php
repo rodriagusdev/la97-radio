@@ -44,8 +44,9 @@ get_header(); ?>
             <div>
               <div class="flex items-center justify-between gap-3 mb-6">
                 <span class="bg-la97-blue text-white text-xs font-black px-3 py-1 rounded uppercase">SEDE
-                  CENTRAL</span>
-                <span class="text-xs font-mono text-sky-300 font-bold">97.3 MHz</span>
+                  CENTRAL LA 97</span>
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo_min.png" alt="La 97! FM 97.3"
+                  class="w-14 h-14 rounded-full object-cover shadow-md shrink-0">
               </div>
               <h2 class="text-2xl font-black text-white uppercase">MAR DEL PLATA</h2>
               <p class="text-lg font-extrabold text-sky-300 mt-1">Moreno 2976 . Centro</p>
@@ -65,15 +66,15 @@ get_header(); ?>
                   <a href="mailto:comercial@la97.com.ar" class="text-sky-300 font-black hover:underline break-all">comercial@la97.com.ar</a>
                 </div>
                 <div class="bg-white/5 rounded-xl p-3 border border-white/10">
-                  <div class="text-xs font-mono uppercase text-la97-gray">Producción Comercial</div>
+                  <div class="text-xs font-mono uppercase text-la97-gray">Gacetillas / prensa</div>
                   <a href="mailto:produccioncomercial@la97.com.ar" class="text-sky-300 font-black hover:underline break-all">produccioncomercial@la97.com.ar</a>
                 </div>
                 <div class="bg-white/5 rounded-xl p-3 border border-white/10">
-                  <div class="text-xs font-mono uppercase text-la97-gray">Administración</div>
+                  <div class="text-xs font-mono uppercase text-la97-gray">Facturación y cuentas</div>
                   <a href="mailto:administracion@la97.com.ar" class="text-white font-black hover:underline break-all">administracion@la97.com.ar</a>
                 </div>
                 <div class="bg-white/5 rounded-xl p-3 border border-white/10">
-                  <div class="text-xs font-mono uppercase text-la97-gray">Tráfico de red</div>
+                  <div class="text-xs font-mono uppercase text-la97-gray">Órdenes / certificaciones</div>
                   <a href="mailto:red@la97.com.ar" class="text-white font-black hover:underline break-all">red@la97.com.ar</a>
                 </div>
               </div>
@@ -93,38 +94,47 @@ get_header(); ?>
             <div>
               <div class="flex items-center justify-between gap-3 mb-6">
                 <span class="bg-la97-blue text-white text-xs font-black px-3 py-1 rounded uppercase">VOCACIÓN S.R.L.</span>
-                <span class="text-xs font-black text-la97-gray uppercase">REPRESENTANTES EN CABA</span>
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/vocacionsrl.png" alt="Vocación S.R.L."
+                  class="w-14 h-14 rounded-full object-contain shadow-md shrink-0">
               </div>
               <h2 class="text-2xl font-black text-white uppercase">Representantes en <span class="text-sky-300">CABA</span></h2>
 
               <div class="mt-6 space-y-4 text-sm">
-                <div
-                  class="bg-white/5 p-4 rounded-2xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div class="font-black text-base text-white">Elizabeth</div>
+                <details class="group bg-white/5 p-4 rounded-2xl border border-white/10">
+                  <summary class="flex items-center justify-between gap-3 cursor-pointer list-none">
                     <a href="mailto:elizabeth@vocacion.net"
-                      class="inline-flex items-center gap-1.5 text-xs font-black text-sky-300 hover:underline mt-0.5"><i
+                      class="inline-flex items-center gap-2 text-sm font-black text-sky-300 hover:underline"><i
                         class="ph-bold ph-envelope-simple"></i> elizabeth@vocacion.net</a>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-la97-gray group-hover:text-white shrink-0">
+                      <span>Teléfonos</span>
+                      <i class="ph-bold ph-caret-down transition-transform group-open:rotate-180"></i>
+                    </span>
+                  </summary>
+                  <div class="mt-3 pt-3 border-t border-white/10">
+                    <a href="https://wa.me/5491144222641" target="_blank" rel="noopener"
+                      class="inline-flex items-center gap-1.5 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors">
+                      <i class="ph-bold ph-whatsapp-logo text-base"></i><span>+54 9 11 4422-2641</span>
+                    </a>
                   </div>
-                  <a href="https://wa.me/5491144222641" target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-1.5 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors shrink-0">
-                    <i class="ph-bold ph-whatsapp-logo text-base"></i><span>+54 9 11 4422-2641</span>
-                  </a>
-                </div>
+                </details>
 
-                <div
-                  class="bg-white/5 p-4 rounded-2xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div class="font-black text-base text-white">Claudia</div>
+                <details class="group bg-white/5 p-4 rounded-2xl border border-white/10">
+                  <summary class="flex items-center justify-between gap-3 cursor-pointer list-none">
                     <a href="mailto:claudia@vocacion.net"
-                      class="inline-flex items-center gap-1.5 text-xs font-black text-sky-300 hover:underline mt-0.5"><i
+                      class="inline-flex items-center gap-2 text-sm font-black text-sky-300 hover:underline"><i
                         class="ph-bold ph-envelope-simple"></i> claudia@vocacion.net</a>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-la97-gray group-hover:text-white shrink-0">
+                      <span>Teléfonos</span>
+                      <i class="ph-bold ph-caret-down transition-transform group-open:rotate-180"></i>
+                    </span>
+                  </summary>
+                  <div class="mt-3 pt-3 border-t border-white/10">
+                    <a href="https://wa.me/5491144222787" target="_blank" rel="noopener"
+                      class="inline-flex items-center gap-1.5 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors">
+                      <i class="ph-bold ph-whatsapp-logo text-base"></i><span>+54 9 11 4422-2787</span>
+                    </a>
                   </div>
-                  <a href="https://wa.me/5491144222787" target="_blank" rel="noopener"
-                    class="inline-flex items-center gap-1.5 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black px-3.5 py-2 rounded-xl transition-colors shrink-0">
-                    <i class="ph-bold ph-whatsapp-logo text-base"></i><span>+54 9 11 4422-2787</span>
-                  </a>
-                </div>
+                </details>
               </div>
             </div>
           </div>

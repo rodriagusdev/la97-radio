@@ -21,9 +21,6 @@
         <a href="https://www.facebook.com/la97siempre" target="_blank" rel="noopener"
           class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-la97-blue px-3 py-1.5 rounded-lg font-bold transition-colors"><i
             class="ph-bold ph-facebook-logo"></i> Facebook</a>
-        <a href="https://x.com/La97Siempremdp" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white hover:text-la97-navy px-3 py-1.5 rounded-lg font-bold transition-colors"><i
-            class="ph-bold ph-x-logo"></i> X</a>
         <a href="https://wa.me/5492236150000" target="_blank" rel="noopener"
           class="inline-flex items-center gap-1.5 bg-white text-la97-navy px-3 py-1.5 rounded-lg font-black hover:bg-la97-red hover:text-white transition-colors"><i
             class="ph-bold ph-whatsapp-logo"></i> WhatsApp</a>

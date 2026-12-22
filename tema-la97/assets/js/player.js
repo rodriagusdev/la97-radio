@@ -436,6 +436,8 @@
           }
           initAudioAndControls();
           updateLiveProgramStatus();
+          initQuantumVisualizer();
+          initHthWidget();
 
           // Update active header nav state
           var navLinks = document.querySelectorAll('header nav a[data-la97-nav]');
@@ -486,9 +488,172 @@
       });
   }
 
+  // Quantum Audio Tuner Canvas Visualizer
+  function initQuantumVisualizer() {
+    var canvas = document.getElementById('quantumWaveform');
+    if (!canvas || canvas._la97Bound) return;
+    canvas._la97Bound = true;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var audio = document.getElementById('la97Audio');
+    var time = 0;
+
+    function syncCanvasSize() {
+      var cw = canvas.clientWidth;
+      var ch = canvas.clientHeight;
+      if (cw === 0 || ch === 0) return false;
+      var dpr = window.devicePixelRatio || 1;
+      var targetW = Math.round(cw * dpr);
+      var targetH = Math.round(ch * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      return true;
+    }
+    syncCanvasSize();
+
+    function renderVisualizer() {
+      if (!document.body.contains(canvas)) return;
+      if (!syncCanvasSize()) {
+        requestAnimationFrame(renderVisualizer);
+        return;
+      }
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      var isPlaying = audio ? (!audio.paused && !audio.ended) : false;
+
+      ctx.clearRect(0, 0, w, h);
+
+      var ringRadius = Math.min(h * 0.32, 36);
+      var ringCenterX = Math.max(ringRadius + 20, w * 0.19);
+      var cy = h * 0.54;
+      time += isPlaying ? 0.05 : 0.015;
+
+      ctx.beginPath();
+      ctx.arc(ringCenterX, cy, ringRadius, time * 0.8, time * 0.8 + Math.PI * 1.4);
+      ctx.strokeStyle = '#F4B70D';
+      ctx.lineWidth = 2.8;
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = '#F4B70D';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringCenterX, cy, ringRadius * 0.72, -time * 1.2, -time * 1.2 + Math.PI * 1.2);
+      ctx.strokeStyle = '#E2051D';
+      ctx.lineWidth = 2.2;
+      ctx.shadowBlur = 11;
+      ctx.shadowColor = '#E2051D';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(ringCenterX, cy, ringRadius * 0.45, time * 1.6, time * 1.6 + Math.PI * 1.5);
+      ctx.strokeStyle = '#0366A2';
+      ctx.lineWidth = 2.2;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#0366A2';
+      ctx.stroke();
+
+      var startX = ringCenterX + ringRadius + 16;
+      var endX = w - 18;
+      var bars = 48;
+      var step = (endX - startX) / bars;
+
+      if (step > 0) {
+        for (var i = 0; i < bars; i++) {
+          var x = startX + i * step;
+          var progress = i / bars;
+
+          var freq1 = Math.sin(time * 3 + progress * 8);
+          var freq2 = Math.cos(time * 2 + progress * 14);
+          var freq3 = Math.sin(time * 4 - progress * 4);
+          var envelope = Math.sin(progress * Math.PI);
+
+          var amp = (freq1 * 0.5 + freq2 * 0.3 + freq3 * 0.2) * (isPlaying ? 32 : 12) * envelope;
+          var col = progress < 0.35 ? '#F4B70D' : (progress < 0.68 ? '#E2051D' : (progress < 0.9 ? '#0366A2' : '#E3E1E3'));
+
+          ctx.beginPath();
+          ctx.moveTo(x, cy - amp);
+          ctx.lineTo(x, cy + amp);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = isPlaying ? 10 : 4;
+          ctx.shadowColor = col;
+          ctx.stroke();
+
+          if (isPlaying && Math.random() > 0.85) {
+            ctx.fillStyle = col;
+            ctx.fillRect(x, cy + (Math.random() - 0.5) * amp * 2.3, 2, 2);
+          }
+        }
+      }
+
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(renderVisualizer);
+    }
+    renderVisualizer();
+  }
+
+  // H.T.H. Mar del Plata (Live Clock UTC-3 + Open-Meteo Temp & Humidity)
+  var hthCache = null;
+  function initHthWidget() {
+    var timeEl = document.getElementById('hthTime');
+    var tempEl = document.getElementById('hthTemp');
+    var humEl = document.getElementById('hthHum');
+    if (!timeEl) return;
+
+    function updateClock() {
+      var el = document.getElementById('hthTime');
+      if (!el) return;
+      try {
+        var nowStr = new Intl.DateTimeFormat('es-AR', {
+          timeZone: 'America/Argentina/Buenos_Aires',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(new Date());
+        el.textContent = nowStr + ' hs';
+      } catch (e) {
+        var d = new Date();
+        el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' hs';
+      }
+    }
+    updateClock();
+    if (!window._la97HthClockInterval) {
+      window._la97HthClockInterval = setInterval(updateClock, 15000);
+    }
+
+    if (hthCache && tempEl && humEl) {
+      tempEl.textContent = hthCache.temp + '°C';
+      humEl.textContent = hthCache.hum + '% Hum';
+      return;
+    }
+
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=-38.0055&longitude=-57.5426&current=temperature_2m,relative_humidity_2m&timezone=America%2FArgentina%2FBuenos_Aires')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.current) {
+          var t = Math.round(data.current.temperature_2m);
+          var h = Math.round(data.current.relative_humidity_2m);
+          hthCache = { temp: t, hum: h };
+          var tEl = document.getElementById('hthTemp');
+          var hEl = document.getElementById('hthHum');
+          if (tEl) tEl.textContent = t + '°C';
+          if (hEl) hEl.textContent = h + '% Hum';
+        }
+      })
+      .catch(function () {
+        if (tempEl) tempEl.textContent = 'MDQ';
+        if (humEl) humEl.textContent = 'En vivo';
+      });
+  }
+
   function boot() {
     initAudioAndControls();
     updateLiveProgramStatus();
+    initQuantumVisualizer();
+    initHthWidget();
     initMobileDrawer();
     initSpaRouter();
     setInterval(updateLiveProgramStatus, 60000);

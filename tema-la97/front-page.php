@@ -178,7 +178,7 @@ get_header(); ?>
       <a href="<?php echo esc_url(home_url('/programacion/')); ?>" data-la97-nav
         class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
         <div class="flex items-center gap-3">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/bimbambum.jpg"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/bimbambum.jpg"
             alt="Bim Bam Bum" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
           <div>
             <div class="text-xs font-black text-sky-300">06 A 09 HS</div>
@@ -191,7 +191,7 @@ get_header(); ?>
       <a href="<?php echo esc_url(home_url('/programacion/')); ?>" data-la97-nav
         class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
         <div class="flex items-center gap-3">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg"
             alt="Ranking 40 x 40" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
           <div>
             <div class="text-xs font-black text-sky-300">09 A 13 HS</div>
@@ -205,7 +205,7 @@ get_header(); ?>
       <a href="<?php echo esc_url(home_url('/programacion/')); ?>" data-la97-nav
         class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
         <div class="flex items-center gap-3">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg"
             alt="Música Express" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
           <div>
             <div class="text-xs font-black text-sky-300">13 A 18 HS</div>
@@ -219,7 +219,7 @@ get_header(); ?>
       <a href="<?php echo esc_url(home_url('/programacion/')); ?>" data-la97-nav
         class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
         <div class="flex items-center gap-3">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/elregreso.jpg"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/elregreso.jpg"
             alt="El Regreso - Top Ten - La Noche"
             class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
           <div>
@@ -261,10 +261,6 @@ get_header(); ?>
           class="inline-flex items-center gap-2 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl transition-colors">
           <i class="ph-bold ph-facebook-logo text-base"></i><span>Facebook</span>
         </a>
-        <a href="https://x.com/La97Siempremdp" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-2 bg-white/10 hover:bg-white hover:text-la97-navy text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl border border-white/15 transition-colors">
-          <i class="ph-bold ph-x-logo text-base"></i><span>X</span>
-        </a>
       </div>
     </div>
 
@@ -289,7 +285,7 @@ get_header(); ?>
 
           <div
             class="relative w-full sm:w-56 aspect-square rounded-2xl overflow-hidden shrink-0 border border-white/15 shadow-xl">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-1.jpg"
+            <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-1.jpg"
               alt="Publicación de @la97siempre"
               class="w-full h-full object-cover sepia-[.12] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
@@ -320,7 +316,7 @@ get_header(); ?>
         <!-- 2. Studio Reel Card (Full-bleed visual with warm retro framing) -->
         <a href="https://www.instagram.com/la97siempre/reel/Df5SUTypLp6/?hl=en" target="_blank" rel="noopener"
           class="lg:col-span-5 group relative rounded-3xl overflow-hidden mk-glass border border-white/15 hover:border-white/35 transition-all min-h-[260px] flex flex-col justify-end">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-5.jpg"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-5.jpg"
             alt="Detrás del Aire en La 97! con Eugenia Martinez y Christian Carballo"
             class="absolute inset-0 w-full h-full object-cover sepia-[.12] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           <div class="absolute inset-0 bg-gradient-to-t from-la97-navy via-la97-navy/55 to-black/15"></div>
@@ -349,7 +345,7 @@ get_header(); ?>
         <a href="https://www.instagram.com/la97siempre/reel/Df-ri5hJm5U/?hl=en" target="_blank" rel="noopener"
           class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-2.jpg"
+            <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-2.jpg"
               alt="Mención histórica a La 97! en Alfajores Marplatenses"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             <span
@@ -368,7 +364,7 @@ get_header(); ?>
         <a href="https://www.instagram.com/la97siempre/p/Df-SIghFM8v/?hl=en" target="_blank" rel="noopener"
           class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-3.jpg"
+            <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-3.jpg"
               alt="Publicación de @la97siempre con @tutedelacroix"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
@@ -383,7 +379,7 @@ get_header(); ?>
         <a href="https://www.instagram.com/la97siempre/p/Df9q-etJaGD/?hl=en" target="_blank" rel="noopener"
           class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-4.jpg"
+            <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-4.jpg"
               alt="La 97! en Mar del Plata"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
@@ -398,7 +394,7 @@ get_header(); ?>
         <a href="https://www.instagram.com/la97siempre/p/Df7andtEZyr/?hl=en" target="_blank" rel="noopener"
           class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-6.jpg"
+            <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-6.jpg"
               alt="Taylor Swift en los CMA Awards - La 97!"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
           </div>
@@ -486,7 +482,7 @@ get_header(); ?>
       <!-- Right 6 Cols: Full-Bleed Real Studio Photo -->
       <div
         class="lg:col-span-6 relative rounded-3xl overflow-hidden border border-white/15 min-h-[340px] sm:min-h-[380px] flex flex-col justify-end group shadow-2xl">
-        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio02.jpg"
+        <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio02.webp"
           alt="Estudio central de La 97! FM 97.3 en Mar del Plata"
           class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
         <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/45 to-transparent"></div>
@@ -538,7 +534,7 @@ get_header(); ?>
 
     <!-- Discreet Single-Line Source -->
     <p class="text-xs text-la97-gray/75 text-center">
-      Fuente: Kantar Ibope Media (Medición 2024) · Estudio de audiencia junto al Observatorio de la Universidad FASTA.
+      Fuente: Kantar Ibope Media (Medición 2024).
     </p>
   </section>
 
@@ -685,7 +681,7 @@ get_header(); ?>
     </div>
 
     <p class="text-xs text-la97-gray/75 pt-4 border-t border-white/10">
-      Datos obtenidos por el Observatorio de la Universidad FASTA y Kantar Ibope Media. Los porcentajes de hábitos de
+      Datos obtenidos por Kantar Ibope Media (Medición 2024). Los porcentajes de hábitos de
       escucha corresponden a preguntas de respuesta múltiple (por eso superan el 100%).
     </p>
   </section>
@@ -848,185 +844,5 @@ get_header(); ?>
   </section>
 
 </main>
-
-<!-- Official Theme Player & Drawer Controller -->
-<script>
-  (function () {
-    const audio = document.getElementById('la97Audio');
-    const topPlayMirrorBtn = document.getElementById('topPlayMirrorBtn');
-    const topPlayMirrorText = document.getElementById('topPlayMirrorText');
-
-    if (topPlayMirrorBtn) {
-      topPlayMirrorBtn.addEventListener('click', () => {
-        const btn = document.getElementById('playToggleBtn');
-        if (btn) {
-          btn.click();
-        } else if (typeof window.la97TogglePlay === 'function') {
-          window.la97TogglePlay();
-        }
-      });
-    }
-    if (audio && topPlayMirrorText) {
-      audio.addEventListener('play', () => { topPlayMirrorText.textContent = 'PAUSAR 97.3'; });
-      audio.addEventListener('pause', () => { topPlayMirrorText.textContent = 'EN VIVO 97.3'; });
-    }
-
-    // Quantum Audio Tuner Canvas Visualizer (Brand Palette: #F4B70D, #E2051D, #0366A2, #E3E1E3)
-    function initQuantumVisualizer() {
-      const canvas = document.getElementById('quantumWaveform');
-      if (!canvas || canvas._la97Bound) return;
-      canvas._la97Bound = true;
-      const ctx = canvas.getContext('2d');
-      let time = 0;
-
-      function resizeCanvas() {
-        if (!canvas.parentElement) return;
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = canvas.parentElement.offsetWidth * dpr;
-        canvas.height = canvas.parentElement.offsetHeight * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      function renderVisualizer() {
-        if (!document.body.contains(canvas)) return;
-        const dpr = window.devicePixelRatio || 1;
-        const w = canvas.width / dpr;
-        const h = canvas.height / dpr;
-        const isPlaying = audio ? (!audio.paused && !audio.ended) : false;
-
-        ctx.clearRect(0, 0, w, h);
-
-        const ringRadius = Math.min(h * 0.32, 36);
-        const ringCenterX = Math.max(ringRadius + 20, w * 0.19);
-        const cy = h * 0.54;
-        time += isPlaying ? 0.05 : 0.015;
-
-        ctx.beginPath();
-        ctx.arc(ringCenterX, cy, ringRadius, time * 0.8, time * 0.8 + Math.PI * 1.4);
-        ctx.strokeStyle = '#F4B70D';
-        ctx.lineWidth = 2.8;
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = '#F4B70D';
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(ringCenterX, cy, ringRadius * 0.72, -time * 1.2, -time * 1.2 + Math.PI * 1.2);
-        ctx.strokeStyle = '#E2051D';
-        ctx.lineWidth = 2.2;
-        ctx.shadowBlur = 11;
-        ctx.shadowColor = '#E2051D';
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(ringCenterX, cy, ringRadius * 0.45, time * 1.6, time * 1.6 + Math.PI * 1.5);
-        ctx.strokeStyle = '#0366A2';
-        ctx.lineWidth = 2.2;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#0366A2';
-        ctx.stroke();
-
-        const startX = ringCenterX + ringRadius + 16;
-        const endX = w - 18;
-        const bars = 48;
-        const step = (endX - startX) / bars;
-
-        if (step > 0) {
-          for (let i = 0; i < bars; i++) {
-            const x = startX + i * step;
-            const progress = i / bars;
-
-            const freq1 = Math.sin(time * 3 + progress * 8);
-            const freq2 = Math.cos(time * 2 + progress * 14);
-            const freq3 = Math.sin(time * 4 - progress * 4);
-            const envelope = Math.sin(progress * Math.PI);
-
-            const amp = (freq1 * 0.5 + freq2 * 0.3 + freq3 * 0.2) * (isPlaying ? 32 : 12) * envelope;
-            const col = progress < 0.35 ? '#F4B70D' : (progress < 0.68 ? '#E2051D' : (progress < 0.9 ? '#0366A2' : '#E3E1E3'));
-
-            ctx.beginPath();
-            ctx.moveTo(x, cy - amp);
-            ctx.lineTo(x, cy + amp);
-            ctx.strokeStyle = col;
-            ctx.lineWidth = 2;
-            ctx.shadowBlur = isPlaying ? 10 : 4;
-            ctx.shadowColor = col;
-            ctx.stroke();
-
-            if (isPlaying && Math.random() > 0.85) {
-              ctx.fillStyle = col;
-              ctx.fillRect(x, cy + (Math.random() - 0.5) * amp * 2.3, 2, 2);
-            }
-          }
-        }
-
-        ctx.shadowBlur = 0;
-        requestAnimationFrame(renderVisualizer);
-      }
-      renderVisualizer();
-    }
-
-    initQuantumVisualizer();
-    window.addEventListener('la97:page-swapped', initQuantumVisualizer);
-
-    // H.T.H. Mar del Plata (Live Clock UTC-3 + Open-Meteo Temp & Humidity)
-    let hthCache = null;
-    function initHthWidget() {
-      const timeEl = document.getElementById('hthTime');
-      const tempEl = document.getElementById('hthTemp');
-      const humEl = document.getElementById('hthHum');
-      if (!timeEl) return;
-
-      function updateClock() {
-        const el = document.getElementById('hthTime');
-        if (!el) return;
-        try {
-          const nowStr = new Intl.DateTimeFormat('es-AR', {
-            timeZone: 'America/Argentina/Buenos_Aires',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-          }).format(new Date());
-          el.textContent = nowStr + ' hs';
-        } catch (e) {
-          const d = new Date();
-          el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' hs';
-        }
-      }
-      updateClock();
-      if (!window._la97HthClockInterval) {
-        window._la97HthClockInterval = setInterval(updateClock, 15000);
-      }
-
-      if (hthCache && tempEl && humEl) {
-        tempEl.textContent = hthCache.temp + '°C';
-        humEl.textContent = hthCache.hum + '% Hum';
-        return;
-      }
-
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=-38.0055&longitude=-57.5426&current=temperature_2m,relative_humidity_2m&timezone=America%2FArgentina%2FBuenos_Aires')
-        .then((r) => r.json())
-        .then((data) => {
-          if (data && data.current) {
-            const t = Math.round(data.current.temperature_2m);
-            const h = Math.round(data.current.relative_humidity_2m);
-            hthCache = { temp: t, hum: h };
-            const tEl = document.getElementById('hthTemp');
-            const hEl = document.getElementById('hthHum');
-            if (tEl) tEl.textContent = t + '°C';
-            if (hEl) hEl.textContent = h + '% Hum';
-          }
-        })
-        .catch(() => {
-          if (tempEl) tempEl.textContent = 'MDQ';
-          if (humEl) humEl.textContent = 'En vivo';
-        });
-    }
-
-    initHthWidget();
-    window.addEventListener('la97:page-swapped', initHthWidget);
-  })();
-</script>
 
 <?php get_footer(); ?>

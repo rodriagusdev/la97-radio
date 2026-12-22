@@ -42,7 +42,7 @@ get_header(); ?>
 
         <!-- Tile 1: Tanda Publicitaria (Full-bleed mic AIRE photo + centered bottom copy) -->
         <div class="relative rounded-3xl overflow-hidden border border-white/10 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end text-center group bg-[#101824]">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio01.jpg" alt="Micrófono y cartel AIRE en La 97!"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/tanda.webp" alt="Tanda Publicitaria en La 97!"
             class="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/85 to-[#0d1520]/15"></div>
           <div class="relative z-10 p-8 sm:p-10 max-w-lg mx-auto space-y-3.5">
@@ -57,7 +57,7 @@ get_header(); ?>
 
         <!-- Tile 2: Productos en vivo (Full-bleed photo + centered bottom copy) -->
         <div class="relative rounded-3xl overflow-hidden border border-white/10 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end text-center group bg-[#101824]">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-5.jpg" alt="Locutores en vivo en La 97!"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-5.jpg" alt="Locutores en vivo en La 97!"
             class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/85 to-[#0d1520]/15"></div>
           <div class="relative z-10 p-8 sm:p-10 max-w-lg mx-auto space-y-3.5">
@@ -78,7 +78,7 @@ get_header(); ?>
 
         <!-- Tile 3: Experiencias y Acciones Especiales (Full-bleed photo + centered bottom copy) -->
         <div class="relative rounded-3xl overflow-hidden border border-white/10 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end text-center group bg-[#101824]">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio03.webp" alt="Experiencias y móviles en vivo de La 97! FM 97.3"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio03.webp" alt="Experiencias y móviles en vivo de La 97! FM 97.3"
             class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/85 to-[#0d1520]/15"></div>
           <div class="relative z-10 p-8 sm:p-10 max-w-lg mx-auto space-y-3.5">
@@ -93,7 +93,7 @@ get_header(); ?>
 
         <!-- Tile 4: Redes Sociales (Full-bleed photo + centered bottom copy) -->
         <div class="relative rounded-3xl overflow-hidden border border-white/10 min-h-[460px] sm:min-h-[500px] flex flex-col justify-end text-center group bg-[#101824]">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio02.jpg" alt="Estudio central y redes sociales de La 97! FM"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radio02.webp" alt="Estudio central y redes sociales de La 97! FM"
             class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/85 to-[#0d1520]/15"></div>
           <div class="relative z-10 p-8 sm:p-10 max-w-lg mx-auto space-y-3.5">
@@ -101,7 +101,7 @@ get_header(); ?>
               Instagram y Facebook.
             </h3>
             <p class="text-sm sm:text-base text-white/90 leading-relaxed">
-              Historias semanales, feed, reels, sorteos para sumar seguidores en Instagram (@la97siempre) y publicaciones diarias con líneas de juego en Facebook (+150K seguidores).
+              Historias semanales, feed, reels, sorteos para sumar seguidores en Instagram (@la97siempre), publicaciones diarias con líneas de juego en Facebook (+150K seguidores) y anuncios en la web.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               <a href="https://www.instagram.com/la97siempre/" target="_blank" rel="noopener"
@@ -123,7 +123,7 @@ get_header(); ?>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- Left 5 Cols: Real Team & Multiplatform Collage -->
         <div class="lg:col-span-5 mk-glass rounded-3xl overflow-hidden border border-white/15 bg-[#101824] shadow-2xl flex items-center justify-center">
-          <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/people.png" alt="Equipo, conductores y publicidad multiplataforma en La 97! FM 97.3"
+          <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/people.png" alt="Equipo, conductores y publicidad multiplataforma en La 97! FM 97.3"
             class="w-full h-full object-cover object-center">
         </div>
 
@@ -204,8 +204,12 @@ get_header(); ?>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
               <div id="adFormSuccess"
-                class="hidden text-xs font-bold text-la97-yellow bg-la97-yellow/10 border border-white/20 px-4 py-2.5 rounded-xl">
-                ✅ ¡Consulta lista! En WordPress este formulario enviará directamente al mail seleccionado.
+                class="hidden text-xs font-bold text-sky-300 bg-la97-blue/20 border border-la97-blue/50 px-4 py-2.5 rounded-xl">
+                ✅ ¡Consulta enviada! Nuestro equipo comercial se pondrá en contacto a la brevedad.
+              </div>
+              <div id="adFormError"
+                class="hidden text-xs font-bold text-white bg-la97-red/25 border border-la97-red/60 px-4 py-2.5 rounded-xl">
+                ⚠️ No se pudo enviar la consulta. Verificá los datos o escribinos por WhatsApp.
               </div>
               <button type="submit"
                 class="sm:ml-auto bg-white hover:bg-la97-red text-la97-navy hover:text-white font-black text-xs uppercase tracking-wider px-7 py-3.5 rounded-xl shadow-lg transition-colors cursor-pointer">
@@ -244,6 +248,7 @@ get_header(); ?>
         function initAdForm() {
           const adRegion = document.getElementById('adRegion');
           const adFormSuccess = document.getElementById('adFormSuccess');
+          const adFormError = document.getElementById('adFormError');
           const params = new URLSearchParams(window.location.search);
 
           window.selectRegion = function (val) {
@@ -254,6 +259,18 @@ get_header(); ?>
 
           if (adFormSuccess && params.get('enviado') === '1') {
             adFormSuccess.classList.remove('hidden');
+          }
+
+          const err = params.get('error');
+          if (adFormError && err) {
+            if (err === 'rate') {
+              adFormError.textContent = '⚠️ Demasiados envíos seguidos. Esperá unos minutos antes de volver a intentar.';
+            } else if (err === 'send') {
+              adFormError.textContent = '⚠️ Hubo un problema al enviar el correo desde el servidor. Por favor escribinos por WhatsApp.';
+            } else {
+              adFormError.textContent = '⚠️ Revisá que tu nombre y correo electrónico sean válidos.';
+            }
+            adFormError.classList.remove('hidden');
           }
 
           // Pre-fill from ?programa= query parameter (e.g. from Programación "Auspiciar" button)

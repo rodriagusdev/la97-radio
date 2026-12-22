@@ -9,13 +9,12 @@
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La 97! FM 97.3 | Radio de Mar del Plata y publicidad radial</title>
   <meta name="description"
     content="Escuchá La 97! FM 97.3, radio de Mar del Plata. Música, entretenimiento, programación en vivo y soluciones de publicidad para empresas y marcas.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="La 97 FM — 97.3 MHz">
-  <meta property="og:title" content="La 97 FM — 97.3 MHz Mar del Plata | Tu Radio, Tu Música!">
+  <meta property="og:title" content="<?php echo esc_attr(wp_get_document_title()); ?>">
   <meta property="og:description"
     content="Escuchá La 97 FM en vivo las 24 hs. Conectamos generaciones en el 97.3 MHz de Mar del Plata.">
   <meta property="og:image" content="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
@@ -23,7 +22,7 @@
   <link rel="icon" type="image/png" href="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
   <link rel="apple-touch-icon" href="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://la97.com.ar/">
+  <link rel="canonical" href="<?php echo esc_url(is_front_page() ? home_url('/') : (is_singular() ? get_permalink() : home_url('/'))); ?>">
   <script type="application/ld+json">
     [
       {
@@ -122,45 +121,6 @@
       mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
-    }
-
-    /* Page 9 Top-Right Diagonal Yellow Stripes (//////) */
-    .mk-yellow-slashes {
-      background: repeating-linear-gradient(-62deg,
-          #F4B70D,
-          #F4B70D 10px,
-          transparent 10px,
-          transparent 20px);
-    }
-
-    /* Page 4 & 12 Subtle Diagonal Silver/Gray Stripes */
-    .mk-gray-slashes {
-      background: repeating-linear-gradient(-62deg,
-          rgba(39, 53, 71, 0.06),
-          rgba(39, 53, 71, 0.06) 18px,
-          transparent 18px,
-          transparent 36px);
-    }
-
-    /* Media Kit Signature Filled-Circle Dot Accent ("PÚBLIC●", "n°1") */
-    .mk-dot-circle {
-      display: inline-block;
-      width: 0.72em;
-      height: 0.72em;
-      border-radius: 9999px;
-      background-color: currentColor;
-      vertical-align: baseline;
-      margin-inline: 0.03em;
-    }
-
-    /* Page 5 & 7 Highlighted Ribbon Text */
-    .mk-ribbon-yellow {
-      background-color: #F4B70D;
-      color: #273547;
-      padding: 0.15em 0.55em;
-      display: inline-block;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
     }
 
     .mk-ribbon-red {
@@ -455,13 +415,9 @@
       <div class="flex items-center gap-2.5">
         <div
           class="hidden xl:inline-flex items-center gap-2 text-xs font-bold text-la97-gray bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="w-1.5 h-1.5 rounded-full bg-la97-yellow"></span>
+          <i class="ph-fill ph-vinyl-record text-la97-red text-base animate-spin shrink-0" aria-hidden="true"></i>
           <span>Al aire: <strong id="la97HeaderShow" class="text-white font-black">La 97 FM</strong></span>
         </div>
-        <a href="<?php echo esc_url(home_url('/contacto/')); ?>" data-la97-nav
-          class="hidden sm:inline-flex items-center bg-la97-blue hover:bg-white hover:text-la97-navy text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-full transition-colors">
-          ¡SUMATE!
-        </a>
       </div>
     </div>
   </header>

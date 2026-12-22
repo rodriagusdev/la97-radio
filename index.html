@@ -98,7 +98,7 @@
         radial-gradient(ellipse at 70% 30%, rgba(3, 102, 162, 0.48) 0%, transparent 60%),
         radial-gradient(ellipse at 20% 70%, rgba(226, 5, 29, 0.28) 0%, transparent 50%),
         radial-gradient(circle at 50% 50%, rgba(39, 53, 71, 0.42) 0%, rgba(27, 38, 54, 0.86) 100%),
-        url('./design_client_idea/background.webp');
+        url('./tema-la97/assets/img/background.webp');
       background-size: cover;
       background-position: center;
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.28) 88%, transparent 100%);
@@ -118,45 +118,6 @@
       mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
-    }
-
-    /* Page 9 Top-Right Diagonal Yellow Stripes (//////) */
-    .mk-yellow-slashes {
-      background: repeating-linear-gradient(-62deg,
-          #F4B70D,
-          #F4B70D 10px,
-          transparent 10px,
-          transparent 20px);
-    }
-
-    /* Page 4 & 12 Subtle Diagonal Silver/Gray Stripes */
-    .mk-gray-slashes {
-      background: repeating-linear-gradient(-62deg,
-          rgba(39, 53, 71, 0.06),
-          rgba(39, 53, 71, 0.06) 18px,
-          transparent 18px,
-          transparent 36px);
-    }
-
-    /* Media Kit Signature Filled-Circle Dot Accent ("PÚBLIC●", "n°1") */
-    .mk-dot-circle {
-      display: inline-block;
-      width: 0.72em;
-      height: 0.72em;
-      border-radius: 9999px;
-      background-color: currentColor;
-      vertical-align: baseline;
-      margin-inline: 0.03em;
-    }
-
-    /* Page 5 & 7 Highlighted Ribbon Text */
-    .mk-ribbon-yellow {
-      background-color: #F4B70D;
-      color: #273547;
-      padding: 0.15em 0.55em;
-      display: inline-block;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
     }
 
     .mk-ribbon-red {
@@ -322,7 +283,7 @@
   <!-- Home Page Modern Intro Splash (<= 1.5s, logo-only) -->
   <div id="la97IntroSplash" aria-hidden="true">
     <div class="la97-cinema-wrap">
-      <img src="./design_client_idea/radiologo.png" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
+      <img src="./tema-la97/assets/img/radiologo.png" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
     </div>
   </div>
   <script>
@@ -449,13 +410,9 @@
       <div class="flex items-center gap-2.5">
         <div
           class="hidden xl:inline-flex items-center gap-2 text-xs font-bold text-la97-gray bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
-          <span class="w-1.5 h-1.5 rounded-full bg-la97-yellow"></span>
+          <i class="ph-fill ph-vinyl-record text-la97-red text-base animate-spin shrink-0" aria-hidden="true"></i>
           <span>Al aire: <strong id="la97HeaderShow" class="text-white font-black">La 97 FM</strong></span>
         </div>
-        <a href="./contacto.html" data-la97-nav
-          class="hidden sm:inline-flex items-center bg-la97-blue hover:bg-white hover:text-la97-navy text-white font-black text-xs uppercase tracking-wider px-4 py-2.5 rounded-full transition-colors">
-          ¡SUMATE!
-        </a>
       </div>
     </div>
   </header>
@@ -502,7 +459,7 @@
           <div class="mk-glass text-white rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden space-y-5">
             <!-- 1. Now Playing Show Info -->
             <div class="flex items-center gap-4">
-              <img id="la97NowPlayingImg" src="./design_client_idea/40x40.jpg" alt="Ranking 40 x 40"
+              <img id="la97NowPlayingImg" src="./tema-la97/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40"
                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white/25 shadow-lg shrink-0">
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-black uppercase tracking-widest text-sky-300">AHORA AL AIRE EN LA 97
@@ -630,7 +587,7 @@
         <a href="./programacion.html" data-la97-nav
           class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
           <div class="flex items-center gap-3">
-            <img src="./design_client_idea/bimbambum.jpg" alt="Bim Bam Bum"
+            <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/bimbambum.jpg" alt="Bim Bam Bum"
               class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
             <div>
               <div class="text-xs font-black text-sky-300">06 A 09 HS</div>
@@ -643,7 +600,7 @@
         <a href="./programacion.html" data-la97-nav
           class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
           <div class="flex items-center gap-3">
-            <img src="./design_client_idea/40x40.jpg" alt="Ranking 40 x 40"
+            <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40"
               class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
             <div>
               <div class="text-xs font-black text-sky-300">09 A 13 HS</div>
@@ -657,7 +614,7 @@
         <a href="./programacion.html" data-la97-nav
           class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
           <div class="flex items-center gap-3">
-            <img src="./design_client_idea/musicaexpress.jpg" alt="Música Express"
+            <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/musicaexpress.jpg" alt="Música Express"
               class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
             <div>
               <div class="text-xs font-black text-sky-300">13 A 18 HS</div>
@@ -671,7 +628,7 @@
         <a href="./programacion.html" data-la97-nav
           class="group mk-glass rounded-2xl p-4 flex flex-col gap-3 hover:border-white/35 transition-all">
           <div class="flex items-center gap-3">
-            <img src="./design_client_idea/elregreso.jpg" alt="El Regreso - Top Ten - La Noche"
+            <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/elregreso.jpg" alt="El Regreso - Top Ten - La Noche"
               class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
             <div>
               <div class="text-xs font-black text-sky-300">18 A 24 HS</div>
@@ -712,10 +669,6 @@
             class="inline-flex items-center gap-2 bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl transition-colors">
             <i class="ph-bold ph-facebook-logo text-base"></i><span>Facebook</span>
           </a>
-          <a href="https://x.com/La97Siempremdp" target="_blank" rel="noopener"
-            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white hover:text-la97-navy text-white text-xs font-black uppercase px-4 py-2.5 rounded-xl border border-white/15 transition-colors">
-            <i class="ph-bold ph-x-logo text-base"></i><span>X</span>
-          </a>
         </div>
       </div>
 
@@ -740,7 +693,7 @@
 
             <div
               class="relative w-full sm:w-56 aspect-square rounded-2xl overflow-hidden shrink-0 border border-white/15 shadow-xl">
-              <img src="./design_client_idea/ig/post-1.jpg" alt="Publicación de @la97siempre"
+              <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-1.jpg" alt="Publicación de @la97siempre"
                 class="w-full h-full object-cover sepia-[.12] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             </div>
 
@@ -771,7 +724,7 @@
           <!-- 2. Studio Reel Card (Full-bleed visual with warm retro framing) -->
           <a href="https://www.instagram.com/la97siempre/reel/Df5SUTypLp6/?hl=en" target="_blank" rel="noopener"
             class="lg:col-span-5 group relative rounded-3xl overflow-hidden mk-glass border border-white/15 hover:border-white/35 transition-all min-h-[260px] flex flex-col justify-end">
-            <img src="./design_client_idea/ig/post-5.jpg"
+            <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-5.jpg"
               alt="Detrás del Aire en La 97! con Eugenia Martinez y Christian Carballo"
               class="absolute inset-0 w-full h-full object-cover sepia-[.12] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-la97-navy via-la97-navy/55 to-black/15"></div>
@@ -800,7 +753,7 @@
           <a href="https://www.instagram.com/la97siempre/reel/Df-ri5hJm5U/?hl=en" target="_blank" rel="noopener"
             class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-              <img src="./design_client_idea/ig/post-2.jpg" alt="Mención histórica a La 97! en Alfajores Marplatenses"
+              <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-2.jpg" alt="Mención histórica a La 97! en Alfajores Marplatenses"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
               <span
                 class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/70 backdrop-blur-md text-la97-yellow flex items-center justify-center border border-white/15">
@@ -818,7 +771,7 @@
           <a href="https://www.instagram.com/la97siempre/p/Df-SIghFM8v/?hl=en" target="_blank" rel="noopener"
             class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-              <img src="./design_client_idea/ig/post-3.jpg" alt="Publicación de @la97siempre con @tutedelacroix"
+              <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-3.jpg" alt="Publicación de @la97siempre con @tutedelacroix"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             </div>
             <div class="px-1">
@@ -832,7 +785,7 @@
           <a href="https://www.instagram.com/la97siempre/p/Df9q-etJaGD/?hl=en" target="_blank" rel="noopener"
             class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-              <img src="./design_client_idea/ig/post-4.jpg" alt="La 97! en Mar del Plata"
+              <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-4.jpg" alt="La 97! en Mar del Plata"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             </div>
             <div class="px-1">
@@ -846,7 +799,7 @@
           <a href="https://www.instagram.com/la97siempre/p/Df7andtEZyr/?hl=en" target="_blank" rel="noopener"
             class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
-              <img src="./design_client_idea/ig/post-6.jpg" alt="Taylor Swift en los CMA Awards - La 97!"
+              <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-6.jpg" alt="Taylor Swift en los CMA Awards - La 97!"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             </div>
             <div class="px-1">
@@ -930,7 +883,7 @@
 
         <!-- Right 6 Cols: Full-Bleed Real Studio Photo -->
         <div class="lg:col-span-6 relative rounded-3xl overflow-hidden border border-white/15 min-h-[340px] sm:min-h-[380px] flex flex-col justify-end group shadow-2xl">
-          <img src="./design_client_idea/radio02.jpg" alt="Estudio central de La 97! FM 97.3 en Mar del Plata"
+          <img loading="lazy" decoding="async" src="./tema-la97/assets/img/radio02.webp" alt="Estudio central de La 97! FM 97.3 en Mar del Plata"
             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d1520] via-[#0d1520]/45 to-transparent"></div>
           <div class="relative z-10 p-6 sm:p-8 space-y-1">
@@ -977,7 +930,7 @@
 
       <!-- Discreet Single-Line Source -->
       <p class="text-xs text-la97-gray/75 text-center">
-        Fuente: Kantar Ibope Media (Medición 2024) · Estudio de audiencia junto al Observatorio de la Universidad FASTA.
+        Fuente: Kantar Ibope Media (Medición 2024).
       </p>
     </section>
 
@@ -1124,7 +1077,7 @@
       </div>
 
       <p class="text-xs text-la97-gray/75 pt-4 border-t border-white/10">
-        Datos obtenidos por el Observatorio de la Universidad FASTA y Kantar Ibope Media. Los porcentajes de hábitos de escucha corresponden a preguntas de respuesta múltiple (por eso superan el 100%).
+        Datos obtenidos por Kantar Ibope Media (Medición 2024). Los porcentajes de hábitos de escucha corresponden a preguntas de respuesta múltiple (por eso superan el 100%).
       </p>
     </section>
 
@@ -1298,9 +1251,6 @@
         <a href="https://www.facebook.com/la97siempre" target="_blank" rel="noopener"
           class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-la97-blue px-3 py-1.5 rounded-lg font-bold transition-colors"><i
             class="ph-bold ph-facebook-logo"></i> Facebook</a>
-        <a href="https://x.com/La97Siempremdp" target="_blank" rel="noopener"
-          class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white hover:text-la97-navy px-3 py-1.5 rounded-lg font-bold transition-colors"><i
-            class="ph-bold ph-x-logo"></i> X</a>
         <a href="https://wa.me/5492236150000" target="_blank" rel="noopener"
           class="inline-flex items-center gap-1.5 bg-white text-la97-navy px-3 py-1.5 rounded-lg font-black hover:bg-la97-red hover:text-white transition-colors"><i
             class="ph-bold ph-whatsapp-logo"></i> WhatsApp</a>
@@ -1344,23 +1294,33 @@
           if (!canvas || canvas._la97Bound) return;
           canvas._la97Bound = true;
           const ctx = canvas.getContext('2d');
+          if (!ctx) return;
           let time = 0;
 
-          function resizeCanvas() {
-            if (!canvas.parentElement) return;
+          function syncCanvasSize() {
+            const cw = canvas.clientWidth;
+            const ch = canvas.clientHeight;
+            if (cw === 0 || ch === 0) return false;
             const dpr = window.devicePixelRatio || 1;
-            canvas.width = canvas.parentElement.offsetWidth * dpr;
-            canvas.height = canvas.parentElement.offsetHeight * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const targetW = Math.round(cw * dpr);
+            const targetH = Math.round(ch * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+              canvas.width = targetW;
+              canvas.height = targetH;
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            return true;
           }
-          window.addEventListener('resize', resizeCanvas);
-          resizeCanvas();
+          syncCanvasSize();
 
           function renderVisualizer() {
             if (!document.body.contains(canvas)) return;
-            const dpr = window.devicePixelRatio || 1;
-            const w = canvas.width / dpr;
-            const h = canvas.height / dpr;
+            if (!syncCanvasSize()) {
+              requestAnimationFrame(renderVisualizer);
+              return;
+            }
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
             const isPlaying = audio ? (!audio.paused && !audio.ended) : false;
 
             ctx.clearRect(0, 0, w, h);

@@ -43,7 +43,7 @@ function la97_enqueue_scripts() {
         'la97-player-script',
         get_template_directory_uri() . '/assets/js/player.js',
         array(),
-        '2.0.0',
+        filemtime(get_template_directory() . '/assets/js/player.js'),
         true
     );
 
@@ -73,6 +73,15 @@ function la97_handle_contact_form() {
         exit;
     }
 
+    // Rate limiting por IP (máximo 3 envíos cada 10 minutos)
+    $ip_raw = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
+    $rate_key = 'la97_cf_' . md5($ip_raw);
+    $attempts = (int) get_transient($rate_key);
+    if ($attempts >= 3) {
+        wp_safe_redirect(add_query_arg('error', 'rate', home_url('/publicita-ya/#formulario-publicidad')));
+        exit;
+    }
+
     $region  = isset($_POST['adRegion']) ? sanitize_text_field(wp_unslash($_POST['adRegion'])) : 'mdp';
     $name    = isset($_POST['adName']) ? sanitize_text_field(wp_unslash($_POST['adName'])) : '';
     $company = isset($_POST['adBrand'])
@@ -89,18 +98,16 @@ function la97_handle_contact_form() {
 
     // Whitelist estricta de destinatarios en el servidor
     if ($region === 'bsas_elizabeth') {
-        $recipients   = array('elizabeth@vocacion.net');
         $region_label = 'Buenos Aires (Vocación - Elizabeth)';
     } elseif ($region === 'bsas_claudia') {
-        $recipients   = array('claudia@vocacion.net');
         $region_label = 'Buenos Aires (Vocación - Claudia)';
     } elseif ($region === 'bsas') {
-        $recipients   = array('elizabeth@vocacion.net', 'claudia@vocacion.net');
         $region_label = 'Buenos Aires (Vocación)';
     } else {
-        $recipients   = array('comercial@la97.com.ar');
         $region_label = 'Mar del Plata (La 97)';
     }
+    // TEST MODE: Temporarily routing all form submissions to red@la97.com.ar
+    $recipients = array('red@la97.com.ar');
     $subject = sprintf('[La 97 Comercial - %s] Consulta de %s', $region_label, $company ? $company : $name);
 
     $body = implode("\n", array(
@@ -121,8 +128,13 @@ function la97_handle_contact_form() {
         'Reply-To: ' . $name . ' <' . $email . '>',
     );
 
-    wp_mail($recipients, $subject, $body, $headers);
+    $sent = wp_mail($recipients, $subject, $body, $headers);
+    if (!$sent) {
+        wp_safe_redirect(add_query_arg('error', 'send', home_url('/publicita-ya/#formulario-publicidad')));
+        exit;
+    }
 
+    set_transient($rate_key, $attempts + 1, 10 * MINUTE_IN_SECONDS);
     wp_safe_redirect(add_query_arg('enviado', '1', home_url('/publicita-ya/#formulario-publicidad')));
     exit;
 }

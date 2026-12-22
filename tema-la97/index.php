@@ -21,10 +21,10 @@ get_header(); ?>
     $text_colors   = array('text-la97-navy', 'text-la97-red', 'text-la97-blue', 'text-la97-navy');
     $ribbon_colors = array('bg-la97-navy', 'bg-la97-red', 'bg-la97-blue', 'bg-la97-yellow');
     $fallback_imgs = array(
-        get_template_directory_uri() . '/assets/img/card1.webp',
-        get_template_directory_uri() . '/assets/img/card2.jpg',
-        get_template_directory_uri() . '/assets/img/card3.jpg',
-        'https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png'
+        get_template_directory_uri() . '/assets/img/ig/post-1.jpg',
+        get_template_directory_uri() . '/assets/img/ig/post-2.jpg',
+        get_template_directory_uri() . '/assets/img/ig/post-3.jpg',
+        get_template_directory_uri() . '/assets/img/radiologo.png'
     );
     $index = 0;
 
