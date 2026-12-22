@@ -98,16 +98,18 @@ function la97_handle_contact_form() {
 
     // Whitelist estricta de destinatarios en el servidor
     if ($region === 'bsas_elizabeth') {
+        $recipients   = array('elizabeth@vocacion.net');
         $region_label = 'Buenos Aires (Vocación - Elizabeth)';
     } elseif ($region === 'bsas_claudia') {
+        $recipients   = array('claudia@vocacion.net');
         $region_label = 'Buenos Aires (Vocación - Claudia)';
     } elseif ($region === 'bsas') {
+        $recipients   = array('elizabeth@vocacion.net', 'claudia@vocacion.net');
         $region_label = 'Buenos Aires (Vocación)';
     } else {
+        $recipients   = array('comercial@la97.com.ar');
         $region_label = 'Mar del Plata (La 97)';
     }
-    // TEST MODE: Temporarily routing all form submissions to red@la97.com.ar
-    $recipients = array('red@la97.com.ar');
     $subject = sprintf('[La 97 Comercial - %s] Consulta de %s', $region_label, $company ? $company : $name);
 
     $body = implode("\n", array(

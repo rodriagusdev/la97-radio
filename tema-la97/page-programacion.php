@@ -16,16 +16,20 @@ get_header(); ?>
       display: none !important;
     }
     @keyframes la97WaveFlow {
-      0% { background-position-x: 0px; opacity: 0.28; }
-      50% { background-position-x: 110px; opacity: 0.46; }
-      100% { background-position-x: 220px; opacity: 0.28; }
+      0% { transform: translate3d(0, 0, 0); opacity: 0.28; }
+      50% { transform: translate3d(110px, 0, 0); opacity: 0.46; }
+      100% { transform: translate3d(220px, 0, 0); opacity: 0.28; }
     }
     .la97-prog-row.is-on-air::before {
       content: "";
       position: absolute;
-      inset: 0;
+      top: 0;
+      bottom: 0;
+      left: -220px;
+      right: 0;
       pointer-events: none;
       z-index: 0;
+      will-change: transform, opacity;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cg stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='10' y1='76' x2='10' y2='84'/%3E%3Cline x1='20' y1='70' x2='20' y2='90'/%3E%3Cline x1='30' y1='60' x2='30' y2='100'/%3E%3Cline x1='40' y1='46' x2='40' y2='114'/%3E%3Cline x1='50' y1='32' x2='50' y2='128'/%3E%3Cline x1='60' y1='48' x2='60' y2='112'/%3E%3Cline x1='70' y1='62' x2='70' y2='98'/%3E%3Cline x1='80' y1='72' x2='80' y2='88'/%3E%3Cline x1='90' y1='64' x2='90' y2='96'/%3E%3Cline x1='100' y1='52' x2='100' y2='108'/%3E%3Cline x1='110' y1='38' x2='110' y2='122'/%3E%3Cline x1='120' y1='54' x2='120' y2='106'/%3E%3Cline x1='130' y1='68' x2='130' y2='92'/%3E%3Cline x1='140' y1='74' x2='140' y2='86'/%3E%3Cline x1='150' y1='64' x2='150' y2='96'/%3E%3Cline x1='160' y1='48' x2='160' y2='112'/%3E%3Cline x1='170' y1='34' x2='170' y2='126'/%3E%3Cline x1='180' y1='50' x2='180' y2='110'/%3E%3Cline x1='190' y1='64' x2='190' y2='96'/%3E%3Cline x1='200' y1='72' x2='200' y2='88'/%3E%3Cline x1='210' y1='76' x2='210' y2='84'/%3E%3C/g%3E%3C/svg%3E");
       background-position: 0 center;
       background-size: 220px 100%;
@@ -187,7 +191,7 @@ get_header(); ?>
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Pablo Larsen</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La compañía ideal para finalizar la jornada. Para volver a informarnos, a jugar y seguir escuchando la mejor música.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La compañía ideal para finalizar la jornada con El Regreso, las 10 más votadas del Top Ten y la selección de La Noche.</p>
               </div>
               <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
@@ -214,7 +218,7 @@ get_header(); ?>
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">00 A 07HS.</span>
                     </div>
                   <h3 class="text-lg sm:text-xl font-black text-white leading-snug">La Trasnoche de La 97!</h3>
-                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">Palabras justas y la música necesaria para el comienzo de un nuevo día.</p>
+                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">La mejor música para acompañarte.</p>
                 </div>
               </div>
             </div>
@@ -337,7 +341,7 @@ get_header(); ?>
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">15 A 22HS.</span>
                     </div>
                   <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Top Latino - La Tarde del Domingo</h3>
-                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">No te damos tiempo para que pienses que llega el lunes, escuchando música para disfrutar.</p>
+                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">Las mejores canciones en español y la compañía ideal para disfrutar la tarde del domingo.</p>
                 </div>
               </div>
             </div>
