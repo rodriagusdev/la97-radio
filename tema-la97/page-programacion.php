@@ -5,54 +5,53 @@
  */
 get_header(); ?>
 
-  <style>
-    .la97-prog-banner {
-      background: linear-gradient(105deg, rgba(11, 22, 38, 0.96) 0%, rgba(17, 38, 66, 0.92) 55%, rgba(10, 20, 34, 0.97) 100%);
-    }
-    .la97-prog-photo-inner img {
-      object-position: 50% 46%;
-    }
-    .la97-prog-row:not(.is-on-air) .la97-prog-actions {
-      display: none !important;
-    }
-    @keyframes la97WaveFlow {
-      0% { transform: translate3d(0, 0, 0); opacity: 0.28; }
-      50% { transform: translate3d(110px, 0, 0); opacity: 0.46; }
-      100% { transform: translate3d(220px, 0, 0); opacity: 0.28; }
-    }
-    .la97-prog-row.is-on-air::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -220px;
-      right: 0;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform, opacity;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cg stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='10' y1='76' x2='10' y2='84'/%3E%3Cline x1='20' y1='70' x2='20' y2='90'/%3E%3Cline x1='30' y1='60' x2='30' y2='100'/%3E%3Cline x1='40' y1='46' x2='40' y2='114'/%3E%3Cline x1='50' y1='32' x2='50' y2='128'/%3E%3Cline x1='60' y1='48' x2='60' y2='112'/%3E%3Cline x1='70' y1='62' x2='70' y2='98'/%3E%3Cline x1='80' y1='72' x2='80' y2='88'/%3E%3Cline x1='90' y1='64' x2='90' y2='96'/%3E%3Cline x1='100' y1='52' x2='100' y2='108'/%3E%3Cline x1='110' y1='38' x2='110' y2='122'/%3E%3Cline x1='120' y1='54' x2='120' y2='106'/%3E%3Cline x1='130' y1='68' x2='130' y2='92'/%3E%3Cline x1='140' y1='74' x2='140' y2='86'/%3E%3Cline x1='150' y1='64' x2='150' y2='96'/%3E%3Cline x1='160' y1='48' x2='160' y2='112'/%3E%3Cline x1='170' y1='34' x2='170' y2='126'/%3E%3Cline x1='180' y1='50' x2='180' y2='110'/%3E%3Cline x1='190' y1='64' x2='190' y2='96'/%3E%3Cline x1='200' y1='72' x2='200' y2='88'/%3E%3Cline x1='210' y1='76' x2='210' y2='84'/%3E%3C/g%3E%3C/svg%3E");
-      background-position: 0 center;
-      background-size: 220px 100%;
-      background-repeat: repeat-x;
-      animation: la97WaveFlow 6s linear infinite;
-    }
-    @media (min-width: 640px) {
-      .la97-prog-banner {
-        height: 164px;
-      }
-      .la97-prog-photo-frame {
-        clip-path: polygon(13% 0%, 100% 0%, 91% 50%, 100% 100%, 13% 100%, 0% 50%);
-        background: linear-gradient(110deg, #38bdf8 0%, rgba(56, 189, 248, 0.25) 45%, #e2051d 100%);
-        padding: 2px;
-        height: auto;
-      }
-      .la97-prog-photo-inner {
-        clip-path: polygon(13% 0%, 100% 0%, 91% 50%, 100% 100%, 13% 100%, 0% 50%);
-      }
-    }
-  </style>
-
   <main id="main-content" class="flex-1 w-full">
+    <style>
+      .la97-prog-banner {
+        background: linear-gradient(105deg, rgba(11, 22, 38, 0.96) 0%, rgba(17, 38, 66, 0.92) 55%, rgba(10, 20, 34, 0.97) 100%);
+      }
+      .la97-prog-photo-inner img {
+        object-position: 50% 46%;
+      }
+      .la97-prog-row:not(.is-on-air) .la97-prog-actions {
+        display: none !important;
+      }
+      @keyframes la97WaveFlow {
+        0% { transform: translate3d(0, 0, 0); opacity: 0.28; }
+        50% { transform: translate3d(110px, 0, 0); opacity: 0.46; }
+        100% { transform: translate3d(220px, 0, 0); opacity: 0.28; }
+      }
+      .la97-prog-row.is-on-air::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -220px;
+        right: 0;
+        pointer-events: none;
+        z-index: 0;
+        will-change: transform, opacity;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cg stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='10' y1='76' x2='10' y2='84'/%3E%3Cline x1='20' y1='70' x2='20' y2='90'/%3E%3Cline x1='30' y1='60' x2='30' y2='100'/%3E%3Cline x1='40' y1='46' x2='40' y2='114'/%3E%3Cline x1='50' y1='32' x2='50' y2='128'/%3E%3Cline x1='60' y1='48' x2='60' y2='112'/%3E%3Cline x1='70' y1='62' x2='70' y2='98'/%3E%3Cline x1='80' y1='72' x2='80' y2='88'/%3E%3Cline x1='90' y1='64' x2='90' y2='96'/%3E%3Cline x1='100' y1='52' x2='100' y2='108'/%3E%3Cline x1='110' y1='38' x2='110' y2='122'/%3E%3Cline x1='120' y1='54' x2='120' y2='106'/%3E%3Cline x1='130' y1='68' x2='130' y2='92'/%3E%3Cline x1='140' y1='74' x2='140' y2='86'/%3E%3Cline x1='150' y1='64' x2='150' y2='96'/%3E%3Cline x1='160' y1='48' x2='160' y2='112'/%3E%3Cline x1='170' y1='34' x2='170' y2='126'/%3E%3Cline x1='180' y1='50' x2='180' y2='110'/%3E%3Cline x1='190' y1='64' x2='190' y2='96'/%3E%3Cline x1='200' y1='72' x2='200' y2='88'/%3E%3Cline x1='210' y1='76' x2='210' y2='84'/%3E%3C/g%3E%3C/svg%3E");
+        background-position: 0 center;
+        background-size: 220px 100%;
+        background-repeat: repeat-x;
+        animation: la97WaveFlow 6s linear infinite;
+      }
+      @media (min-width: 640px) {
+        .la97-prog-banner {
+          height: 164px;
+        }
+        .la97-prog-photo-frame {
+          clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(56, 189, 248, 0.4) 50%, rgba(255, 255, 255, 0.15) 100%);
+          padding: 0 0 0 2px;
+          height: 100%;
+        }
+        .la97-prog-photo-inner {
+          clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+      }
+    </style>
     <section id="programacion-oficial" class="w-full px-6 lg:px-12 xl:px-16 py-12 lg:py-16 text-white">
 
       <!-- Open Editorial Header (matching other pages) -->
@@ -67,7 +66,7 @@ get_header(); ?>
           </p>
         </div>
 
-        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo_min.png" alt="La 97! FM 97.3"
+        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo_min.webp" alt="La 97! FM 97.3" width="96" height="96"
           class="hidden sm:block w-24 h-24 rounded-full object-cover shadow-xl shrink-0">
       </div>
 
@@ -107,7 +106,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Bim Bam Bum</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/bimbambum.jpg" alt="Bim Bam Bum" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/bimbambum.jpg" alt="Bim Bam Bum" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -115,7 +114,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Todo lo que necesitás saber para estar bien informado, acompañado de clásicos cargados de energía.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/marisa.webp" alt="Marina Gorosito" title="Marina Gorosito" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -133,7 +132,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Ranking 40 x 40</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -141,7 +140,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 éxitos más votados, ¡arriba la energía! A jugar y divertirnos.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/christian.webp" alt="Eugenia Martinez y Christian Carballo" title="Eugenia Martinez y Christian Carballo" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -159,7 +158,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Música Express</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg" alt="Música Express" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg" alt="Música Express" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -167,7 +166,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es más entretenida cuando escuchamos música juntos y participamos por premios increíbles.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/gerardo.webp" alt="Gerardo Reboredo" title="Gerardo Reboredo" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -185,7 +184,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">El Regreso - Top Ten - La Noche</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/elregreso.jpg" alt="El Regreso - Top Ten - La Noche" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/elregreso.jpg" alt="El Regreso - Top Ten - La Noche" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -193,7 +192,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La compañía ideal para finalizar la jornada con El Regreso, las 10 más votadas del Top Ten y la selección de La Noche.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/pablolarsen.webp" alt="Pablo Larsen" title="Pablo Larsen" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -212,7 +211,7 @@ get_header(); ?>
           <div class="lg:col-span-9 space-y-3">
             <div class="mk-sched-row la97-prog-row mk-glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all" data-days="6" data-start="0" data-end="7">
               <div class="flex items-start sm:items-center gap-4 sm:gap-5 flex-1 min-w-0">
-                <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/latrasnoche.jpg" alt="La Trasnoche de La 97" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
+                <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/latrasnoche.jpg" alt="La Trasnoche de La 97" width="56" height="56" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">00 A 07HS.</span>
@@ -233,7 +232,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Superclásicos</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/superclasicos.jpg" alt="Superclásicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/superclasicos.jpg" alt="Superclásicos" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -241,7 +240,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Éxitos indiscutibles que jamás nos cansamos de escuchar. Un repaso de la mejor música desde los 80' en adelante.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/eugenia.webp" alt="Eugenia Martinez" title="Eugenia Martinez" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -259,7 +258,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Ranking 40 x 40</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/40x40.jpg" alt="Ranking 40 x 40" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -267,7 +266,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 éxitos más votados. ¡Arriba la energía! ¡Llegó el fin de semana! ¡A distendernos, jugando y bailando!</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/eugenia.webp" alt="Eugenia Martinez" title="Eugenia Martinez" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -285,7 +284,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Música Express de Fin de Semana</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg" alt="Música Express de Fin de Semana" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/musicaexpress.jpg" alt="Música Express de Fin de Semana" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -293,8 +292,11 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es más entretenida cuando escuchamos música juntos y participamos por premios increíbles.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-32 sm:h-auto sm:w-48 shrink-0 sm:my-1.5 sm:mr-2">
-                <div class="la97-prog-photo-inner w-full h-full bg-la97-blue/20 flex items-center justify-center text-3xl font-black text-sky-300" title="Espacio para foto de Silvana Debenedetti">SD</div>
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
+                <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/silvana.webp" alt="Silvana Debenedetti" title="Silvana Debenedetti" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -317,7 +319,7 @@ get_header(); ?>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
                   <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Superclásicos</h3>
-                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/superclasicos.jpg" alt="Superclásicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/superclasicos.jpg" alt="Superclásicos" width="36" height="36" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
@@ -325,7 +327,7 @@ get_header(); ?>
                 </div>
                 <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Disfrutemos juntos de nuestros recuerdos, te proponemos un recorrido por los éxitos desde los 80' en adelante.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/marisa.webp" alt="Marina Gorosito" title="Marina Gorosito" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -335,7 +337,7 @@ get_header(); ?>
 
             <div class="mk-sched-row la97-prog-row mk-glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all" data-days="0" data-start="15" data-end="22">
               <div class="flex items-start sm:items-center gap-4 sm:gap-5 flex-1 min-w-0">
-                <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/tardedomingo.jpg" alt="Top Latino - La Tarde del Domingo" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
+                <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/shows/tardedomingo.jpg" alt="Top Latino - La Tarde del Domingo" width="56" height="56" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">15 A 22HS.</span>

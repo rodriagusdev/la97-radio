@@ -385,10 +385,51 @@
   /* =========================================================================
      4. UNINTERRUPTED AUDIO SPA ROUTER (same-document-transitions guide)
      ========================================================================= */
+  var pageCache = {};
+
+  function getCacheKey(urlObj) {
+    if (urlObj.search) return null;
+    return urlObj.origin + urlObj.pathname;
+  }
+
+  function fetchPageHtml(targetUrl) {
+    var urlObj = new URL(targetUrl, window.location.origin);
+    var key = getCacheKey(urlObj);
+    if (key && pageCache[key]) return pageCache[key];
+
+    var req = fetch(targetUrl).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).catch(function (err) {
+      if (key) delete pageCache[key];
+      throw err;
+    });
+
+    if (key) pageCache[key] = req;
+    return req;
+  }
+
+  function prefetchLink(target) {
+    var link = target && target.closest ? target.closest('a[data-la97-nav]') : null;
+    if (!link || link.target === '_blank') return;
+    var url = new URL(link.href, window.location.origin);
+    if (url.origin !== window.location.origin || url.search) return;
+    if (url.pathname === window.location.pathname) return;
+    fetchPageHtml(url.origin + url.pathname).catch(function () {});
+  }
+
   function initSpaRouter() {
     if (window.location.protocol === 'file:') return; // Local preview-tema.html uses its own view switcher
     if (document._la97RouterBound) return;
     document._la97RouterBound = true;
+
+    document.addEventListener('pointerenter', function (e) {
+      prefetchLink(e.target);
+    }, true);
+
+    document.addEventListener('touchstart', function (e) {
+      prefetchLink(e.target);
+    }, { passive: true, capture: true });
 
     document.addEventListener('click', function (e) {
       var link = e.target.closest('a[data-la97-nav]');
@@ -415,8 +456,7 @@
   }
 
   function navigateWithoutStoppingAudio(targetUrl, isPopState) {
-    fetch(targetUrl)
-      .then(function (res) { return res.text(); })
+    fetchPageHtml(targetUrl)
       .then(function (html) {
         var parser = new DOMParser();
         var doc = parser.parseFromString(html, 'text/html');
@@ -428,60 +468,43 @@
           return;
         }
 
-        function applySwap() {
-          document.title = doc.title || document.title;
-          currentMain.replaceWith(newMain);
-          if (!isPopState) {
-            window.history.pushState({}, '', targetUrl);
-          }
-          initAudioAndControls();
-          updateLiveProgramStatus();
-          initQuantumVisualizer();
-          initHthWidget();
+        document.title = doc.title || document.title;
+        currentMain.replaceWith(newMain);
+        if (!isPopState) {
+          window.history.pushState({}, '', targetUrl);
+        }
+        initAudioAndControls();
+        updateLiveProgramStatus();
+        initQuantumVisualizer();
+        initHthWidget();
 
-          // Update active header nav state
-          var navLinks = document.querySelectorAll('header nav a[data-la97-nav]');
-          var currentPath = new URL(targetUrl, window.location.origin).pathname;
-          navLinks.forEach(function (a) {
-            var aPath = new URL(a.href, window.location.origin).pathname;
-            if (aPath === currentPath && !a.hash) {
-              a.classList.add('text-la97-red');
-            } else {
-              a.classList.remove('text-la97-red', 'text-la97-yellow');
-            }
-          });
-
-          window.dispatchEvent(new CustomEvent('la97:page-swapped'));
-
-          var targetHash = new URL(targetUrl, window.location.origin).hash;
-          if (targetHash) {
-            var hashEl = document.querySelector(targetHash);
-            if (hashEl) hashEl.scrollIntoView({ behavior: 'smooth' });
+        // Update active header nav state
+        var navLinks = document.querySelectorAll('header nav a[data-la97-nav]');
+        var currentPath = new URL(targetUrl, window.location.origin).pathname;
+        navLinks.forEach(function (a) {
+          var aPath = new URL(a.href, window.location.origin).pathname;
+          if (aPath === currentPath && !a.hash) {
+            a.classList.add('text-la97-red');
           } else {
-            window.scrollTo({ top: 0, behavior: 'instant' });
+            a.classList.remove('text-la97-red', 'text-la97-yellow');
           }
-        }
-
-        function focusNewHeading() {
-          var h1 = document.querySelector('#main-content h1');
-          if (h1) {
-            h1.setAttribute('tabindex', '-1');
-            h1.focus({ preventScroll: true });
-          }
-        }
-
-        if (!document.startViewTransition) {
-          applySwap();
-          focusNewHeading();
-          return;
-        }
-
-        var transition = document.startViewTransition(function () {
-          applySwap();
         });
-        transition.finished.finally(function () {
-          focusNewHeading();
-        });
+
+        window.dispatchEvent(new CustomEvent('la97:page-swapped'));
+
+        var targetHash = new URL(targetUrl, window.location.origin).hash;
+        if (targetHash) {
+          var hashEl = document.querySelector(targetHash);
+          if (hashEl) hashEl.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        var h1 = document.querySelector('#main-content h1');
+        if (h1) {
+          h1.setAttribute('tabindex', '-1');
+          h1.focus({ preventScroll: true });
+        }
       })
       .catch(function () {
         window.location.href = targetUrl;
@@ -497,31 +520,76 @@
     if (!ctx) return;
     var audio = document.getElementById('la97Audio');
     var time = 0;
+    var cachedW = 0;
+    var cachedH = 0;
+    var isVisible = true;
+    var rafId = 0;
 
-    function syncCanvasSize() {
-      var cw = canvas.clientWidth;
-      var ch = canvas.clientHeight;
-      if (cw === 0 || ch === 0) return false;
+    function updateCanvasSize(cw, ch) {
+      if (!cw || !ch) return;
       var dpr = window.devicePixelRatio || 1;
       var targetW = Math.round(cw * dpr);
       var targetH = Math.round(ch * dpr);
+      cachedW = cw;
+      cachedH = ch;
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      return true;
     }
-    syncCanvasSize();
+
+    updateCanvasSize(canvas.clientWidth, canvas.clientHeight);
+
+    var ro = null;
+    if (typeof ResizeObserver === 'function') {
+      ro = new ResizeObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var rect = entries[i].contentRect;
+          if (rect.width > 0 && rect.height > 0) {
+            updateCanvasSize(rect.width, rect.height);
+          }
+        }
+      });
+      ro.observe(canvas);
+    }
+
+    var io = null;
+    if (typeof IntersectionObserver === 'function') {
+      io = new IntersectionObserver(function (entries) {
+        if (!entries.length) return;
+        var nowVisible = entries[0].isIntersecting;
+        if (nowVisible && !isVisible) {
+          isVisible = true;
+          if (!rafId) rafId = requestAnimationFrame(renderVisualizer);
+        } else if (!nowVisible && isVisible) {
+          isVisible = false;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
+      }, { threshold: 0 });
+      io.observe(canvas);
+    }
 
     function renderVisualizer() {
-      if (!document.body.contains(canvas)) return;
-      if (!syncCanvasSize()) {
-        requestAnimationFrame(renderVisualizer);
+      rafId = 0;
+      if (!document.body.contains(canvas)) {
+        if (ro) ro.disconnect();
+        if (io) io.disconnect();
         return;
       }
-      var w = canvas.clientWidth;
-      var h = canvas.clientHeight;
+      if (!isVisible) return;
+      if (cachedW === 0 || cachedH === 0) {
+        updateCanvasSize(canvas.clientWidth, canvas.clientHeight);
+        if (cachedW === 0 || cachedH === 0) {
+          rafId = requestAnimationFrame(renderVisualizer);
+          return;
+        }
+      }
+      var w = cachedW;
+      var h = cachedH;
       var isPlaying = audio ? (!audio.paused && !audio.ended) : false;
 
       ctx.clearRect(0, 0, w, h);
@@ -535,24 +603,18 @@
       ctx.arc(ringCenterX, cy, ringRadius, time * 0.8, time * 0.8 + Math.PI * 1.4);
       ctx.strokeStyle = '#F4B70D';
       ctx.lineWidth = 2.8;
-      ctx.shadowBlur = 14;
-      ctx.shadowColor = '#F4B70D';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(ringCenterX, cy, ringRadius * 0.72, -time * 1.2, -time * 1.2 + Math.PI * 1.2);
       ctx.strokeStyle = '#E2051D';
       ctx.lineWidth = 2.2;
-      ctx.shadowBlur = 11;
-      ctx.shadowColor = '#E2051D';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(ringCenterX, cy, ringRadius * 0.45, time * 1.6, time * 1.6 + Math.PI * 1.5);
       ctx.strokeStyle = '#0366A2';
       ctx.lineWidth = 2.2;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = '#0366A2';
       ctx.stroke();
 
       var startX = ringCenterX + ringRadius + 16;
@@ -578,8 +640,6 @@
           ctx.lineTo(x, cy + amp);
           ctx.strokeStyle = col;
           ctx.lineWidth = 2;
-          ctx.shadowBlur = isPlaying ? 10 : 4;
-          ctx.shadowColor = col;
           ctx.stroke();
 
           if (isPlaying && Math.random() > 0.85) {
@@ -589,10 +649,9 @@
         }
       }
 
-      ctx.shadowBlur = 0;
-      requestAnimationFrame(renderVisualizer);
+      rafId = requestAnimationFrame(renderVisualizer);
     }
-    renderVisualizer();
+    rafId = requestAnimationFrame(renderVisualizer);
   }
 
   // H.T.H. Mar del Plata (Live Clock UTC-3 + Open-Meteo Temp & Humidity)

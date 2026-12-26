@@ -53,7 +53,8 @@
   </script>
   <!-- TailwindCSS Play CDN (Exact 5-color system from DESIGN.md) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <script>
     tailwind.config = {
       theme: {
@@ -101,8 +102,6 @@
         url('./tema-la97/assets/img/background.webp');
       background-size: cover;
       background-position: center;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.28) 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.28) 88%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -112,10 +111,9 @@
       position: absolute;
       inset: 0;
       background-image:
+        linear-gradient(to bottom, transparent 45%, rgba(27, 38, 54, 0.72) 76%, #1b2636 100%),
         linear-gradient(125deg, transparent 42%, rgba(39, 53, 71, 0.22) 42.2%, rgba(39, 53, 71, 0.22) 72%, transparent 72.2%),
         linear-gradient(215deg, transparent 58%, rgba(244, 183, 13, 0.1) 58.2%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -148,9 +146,7 @@
 
     /* Glassmorphism Panels matching Concept HUD Brand */
     .mk-glass {
-      background: linear-gradient(135deg, rgba(39, 53, 71, 0.80) 0%, rgba(22, 32, 46, 0.90) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, rgba(28, 41, 58, 0.92) 0%, rgba(16, 25, 38, 0.96) 100%);
       border: 1px solid rgba(3, 102, 162, 0.55);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.45),
@@ -186,14 +182,13 @@
         radial-gradient(circle at 50% 50%, rgba(3, 102, 162, 0.28) 0%, transparent 55%),
         radial-gradient(circle at 35% 60%, rgba(226, 5, 29, 0.14) 0%, transparent 50%),
         #0c121c;
-      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), filter 0.48s ease;
-      will-change: opacity, transform, filter;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
     #la97IntroSplash.is-leaving {
       opacity: 0;
       transform: scale(1.07);
-      filter: blur(10px);
       pointer-events: none;
     }
 
@@ -233,12 +228,10 @@
       0% {
         opacity: 0;
         transform: scale(0.86);
-        filter: blur(12px);
       }
       100% {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0px);
       }
     }
 
@@ -250,29 +243,25 @@
 
     /* "Llegada del Salvador" cinematic entrance for TU RADIO, TU MÚSICA */
     .la97-salvador-entrance {
-      animation: la97Salvador 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+      animation: la97Salvador 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+      will-change: opacity, transform;
     }
 
     @keyframes la97Salvador {
       0% {
         opacity: 0;
-        transform: translateY(-24px) scale(1.08);
-        filter: blur(10px);
-        letter-spacing: 0.14em;
-        text-shadow: 0 0 40px rgba(244, 183, 13, 0.9), 0 0 80px rgba(255, 255, 255, 0.8);
-      }
-      60% {
-        opacity: 1;
-        filter: blur(0px);
-        text-shadow: 0 0 28px rgba(255, 255, 255, 0.65), 0 0 50px rgba(56, 189, 248, 0.4);
+        transform: translateY(-20px) scale(1.06);
       }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0px);
-        letter-spacing: -0.025em;
-        text-shadow: 0 0 0 rgba(255, 255, 255, 0);
       }
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth { scroll-behavior: auto !important; }
+      #la97IntroSplash { display: none !important; }
+      .animate-spin, .animate-pulse, .animate-bounce, .la97-savior-text, .la97-prog-row.is-on-air::before { animation: none !important; }
     }
   </style>
 </head>
@@ -283,7 +272,7 @@
   <!-- Home Page Modern Intro Splash (<= 1.5s, logo-only) -->
   <div id="la97IntroSplash" aria-hidden="true">
     <div class="la97-cinema-wrap">
-      <img src="./tema-la97/assets/img/radiologo.png" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
+      <img src="./tema-la97/assets/img/radiologo.webp" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
     </div>
   </div>
   <script>
@@ -364,7 +353,7 @@
   <!-- =====================================================================
        TOP INSTITUTIONAL HEADER (Inspired by Page 1 Top Band + Floating Circle Logo)
        ===================================================================== -->
-  <header class="bg-la97-navy/80 backdrop-blur-xl sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
+  <header class="bg-la97-navy/95 sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
     <div class="w-full px-6 lg:px-12 xl:px-16 py-3.5 flex items-center justify-between gap-4">
       <!-- Left Mobile Trigger + Brand -->
       <div class="flex items-center gap-3.5">
@@ -751,12 +740,12 @@
 
           <!-- 3. Alfajores Marplatenses Reel -->
           <a href="https://www.instagram.com/la97siempre/reel/Df-ri5hJm5U/?hl=en" target="_blank" rel="noopener"
-            class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+            class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
               <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-2.jpg" alt="Mención histórica a La 97! en Alfajores Marplatenses"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
               <span
-                class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/70 backdrop-blur-md text-la97-yellow flex items-center justify-center border border-white/15">
+                class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/85 text-la97-yellow flex items-center justify-center border border-white/15">
                 <i class="ph-fill ph-play text-xs"></i>
               </span>
             </div>
@@ -769,7 +758,7 @@
 
           <!-- 4. @tutedelacroix -->
           <a href="https://www.instagram.com/la97siempre/p/Df-SIghFM8v/?hl=en" target="_blank" rel="noopener"
-            class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+            class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
               <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-3.jpg" alt="Publicación de @la97siempre con @tutedelacroix"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
@@ -783,7 +772,7 @@
 
           <!-- 5. Mar del Plata -->
           <a href="https://www.instagram.com/la97siempre/p/Df9q-etJaGD/?hl=en" target="_blank" rel="noopener"
-            class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+            class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
               <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-4.jpg" alt="La 97! en Mar del Plata"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
@@ -797,7 +786,7 @@
 
           <!-- 6. Taylor Swift CMA Awards -->
           <a href="https://www.instagram.com/la97siempre/p/Df7andtEZyr/?hl=en" target="_blank" rel="noopener"
-            class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+            class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
               <img loading="lazy" decoding="async" src="./tema-la97/assets/img/ig/post-6.jpg" alt="Taylor Swift en los CMA Awards - La 97!"
                 class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
@@ -1085,7 +1074,7 @@
          SECTION 6: TESTIMONIOS REALES & NUBE CONCEPTUAL (Page 11 of Media Kit)
          =================================================================== -->
     <section
-      class="relative overflow-hidden w-full px-6 lg:px-12 xl:px-16 py-16 bg-black/35 backdrop-blur-sm text-white border-t border-white/10">
+      class="relative overflow-hidden w-full px-6 lg:px-12 xl:px-16 py-16 bg-[#101824]/95 text-white border-t border-white/10">
       <!-- Subtle Diagonal Brand Stripes Backdrop (Media Kit Visual Identity) -->
       <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 overflow-hidden opacity-[0.12]">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" class="w-full h-full">
@@ -1175,7 +1164,7 @@
          (Oculto por defecto; activar cuando un anunciante contrate el espacio)
          =================================================================== -->
     <section aria-label="Banners comerciales"
-      class="hidden w-full px-6 lg:px-12 xl:px-16 py-10 bg-la97-navy/55 backdrop-blur-sm text-white border-t border-white/10">
+      class="hidden w-full px-6 lg:px-12 xl:px-16 py-10 bg-la97-navy/95 text-white border-t border-white/10">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div
           class="mk-glass rounded-2xl p-5 border border-dashed border-white/25 flex items-center justify-between gap-4">
@@ -1235,7 +1224,7 @@
        FOOTER
        ===================================================================== -->
   <footer
-    class="bg-la97-navy/90 backdrop-blur-md border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
+    class="bg-la97-navy/95 border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
     <div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center shrink-0">
@@ -1296,31 +1285,65 @@
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
           let time = 0;
+          let cachedW = 0;
+          let cachedH = 0;
+          let isVisible = true;
+          let rafId = 0;
 
-          function syncCanvasSize() {
-            const cw = canvas.clientWidth;
-            const ch = canvas.clientHeight;
-            if (cw === 0 || ch === 0) return false;
+          function updateCanvasSize(cw, ch) {
+            if (!cw || !ch) return;
             const dpr = window.devicePixelRatio || 1;
             const targetW = Math.round(cw * dpr);
             const targetH = Math.round(ch * dpr);
+            cachedW = cw;
+            cachedH = ch;
             if (canvas.width !== targetW || canvas.height !== targetH) {
               canvas.width = targetW;
               canvas.height = targetH;
               ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
-            return true;
           }
-          syncCanvasSize();
+          updateCanvasSize(canvas.clientWidth, canvas.clientHeight);
+
+          const ro = typeof ResizeObserver === 'function' ? new ResizeObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+                updateCanvasSize(entry.contentRect.width, entry.contentRect.height);
+              }
+            }
+          }) : null;
+          if (ro) ro.observe(canvas);
+
+          const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver((entries) => {
+            if (!entries.length) return;
+            const nowVisible = entries[0].isIntersecting;
+            if (nowVisible && !isVisible) {
+              isVisible = true;
+              if (!rafId) rafId = requestAnimationFrame(renderVisualizer);
+            } else if (!nowVisible && isVisible) {
+              isVisible = false;
+              if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+            }
+          }, { threshold: 0 }) : null;
+          if (io) io.observe(canvas);
 
           function renderVisualizer() {
-            if (!document.body.contains(canvas)) return;
-            if (!syncCanvasSize()) {
-              requestAnimationFrame(renderVisualizer);
+            rafId = 0;
+            if (!document.body.contains(canvas)) {
+              if (ro) ro.disconnect();
+              if (io) io.disconnect();
               return;
             }
-            const w = canvas.clientWidth;
-            const h = canvas.clientHeight;
+            if (!isVisible) return;
+            if (cachedW === 0 || cachedH === 0) {
+              updateCanvasSize(canvas.clientWidth, canvas.clientHeight);
+              if (cachedW === 0 || cachedH === 0) {
+                rafId = requestAnimationFrame(renderVisualizer);
+                return;
+              }
+            }
+            const w = cachedW;
+            const h = cachedH;
             const isPlaying = audio ? (!audio.paused && !audio.ended) : false;
 
             ctx.clearRect(0, 0, w, h);
@@ -1334,24 +1357,18 @@
             ctx.arc(ringCenterX, cy, ringRadius, time * 0.8, time * 0.8 + Math.PI * 1.4);
             ctx.strokeStyle = '#F4B70D';
             ctx.lineWidth = 2.8;
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = '#F4B70D';
             ctx.stroke();
 
             ctx.beginPath();
             ctx.arc(ringCenterX, cy, ringRadius * 0.72, -time * 1.2, -time * 1.2 + Math.PI * 1.2);
             ctx.strokeStyle = '#E2051D';
             ctx.lineWidth = 2.2;
-            ctx.shadowBlur = 11;
-            ctx.shadowColor = '#E2051D';
             ctx.stroke();
 
             ctx.beginPath();
             ctx.arc(ringCenterX, cy, ringRadius * 0.45, time * 1.6, time * 1.6 + Math.PI * 1.5);
             ctx.strokeStyle = '#0366A2';
             ctx.lineWidth = 2.2;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#0366A2';
             ctx.stroke();
 
             const startX = ringCenterX + ringRadius + 16;
@@ -1377,8 +1394,6 @@
                 ctx.lineTo(x, cy + amp);
                 ctx.strokeStyle = col;
                 ctx.lineWidth = 2;
-                ctx.shadowBlur = isPlaying ? 10 : 4;
-                ctx.shadowColor = col;
                 ctx.stroke();
 
                 if (isPlaying && Math.random() > 0.85) {
@@ -1388,10 +1403,9 @@
               }
             }
 
-            ctx.shadowBlur = 0;
-            requestAnimationFrame(renderVisualizer);
+            rafId = requestAnimationFrame(renderVisualizer);
           }
-          renderVisualizer();
+          rafId = requestAnimationFrame(renderVisualizer);
         }
 
         initQuantumVisualizer();

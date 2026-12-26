@@ -1,16 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-AR" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProgramaciÃ³n en Vivo y Auspicios en Radio | La 97! FM 97.3 Mar del Plata</title>
+  <title>Programación en Vivo y Auspicios en Radio | La 97! FM 97.3 Mar del Plata</title>
   <meta name="description"
-    content="Escuchar radio online en Mar del Plata las 24 hs. ConsultÃ¡ la programaciÃ³n de La 97! FM 97.3, horarios, conductores y oportunidades de auspicios en radio.">
+    content="Escuchar radio online en Mar del Plata las 24 hs. Consultá la programación de La 97! FM 97.3, horarios, conductores y oportunidades de auspicios en radio.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="La 97 FM â€” 97.3 MHz">
-  <meta property="og:title" content="ProgramaciÃ³n Oficial â€” La 97 FM (97.3 MHz)">
+  <meta property="og:site_name" content="La 97 FM — 97.3 MHz">
+  <meta property="og:title" content="Programación Oficial — La 97 FM (97.3 MHz)">
   <meta property="og:description"
     content="Todos los programas de la semana en La 97 FM, en vivo las 24 hs desde Mar del Plata.">
   <meta property="og:image" content="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
@@ -19,7 +19,8 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://la97.com.ar/programacion/">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <script>
     tailwind.config = {
       theme: {
@@ -44,9 +45,7 @@
     }
 
     .mk-glass {
-      background: linear-gradient(135deg, rgba(39, 53, 71, 0.80) 0%, rgba(22, 32, 46, 0.90) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, rgba(28, 41, 58, 0.92) 0%, rgba(16, 25, 38, 0.96) 100%);
       border: 1px solid rgba(3, 102, 162, 0.55);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.45),
@@ -85,6 +84,12 @@
     .mk-sched-row.is-on-air .mk-live-pill {
       display: inline-flex;
     }
+  
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth { scroll-behavior: auto !important; }
+      #la97IntroSplash { display: none !important; }
+      .animate-spin, .animate-pulse, .animate-bounce, .la97-savior-text, .la97-prog-row.is-on-air::before { animation: none !important; }
+    }
   </style>
 </head>
 
@@ -97,7 +102,7 @@
   <!-- MOBILE SWIPEABLE NAVIGATION DRAWER -->
   <div class="Drawer" id="drawer" popover="manual">
     <div class="Drawer-scroller">
-      <nav class="Drawer-sheet p-6" tabindex="-1" aria-label="MenÃº mÃ³vil">
+      <nav class="Drawer-sheet p-6" tabindex="-1" aria-label="Menú móvil">
         <div>
           <div class="flex items-center justify-between pb-6 mb-6 border-b border-white/10">
             <div class="flex items-center gap-3">
@@ -107,13 +112,13 @@
               </div>
               <div>
                 <div class="text-white text-base font-black tracking-wide leading-tight">LA 97 FM</div>
-                <div class="text-sky-300 text-xs font-bold tracking-wider uppercase">97.3 MHz â€¢ RADIO NÂ°1</div>
+                <div class="text-sky-300 text-xs font-bold tracking-wider uppercase">97.3 MHz • RADIO N°1</div>
               </div>
             </div>
             <button type="button" id="drawer-close"
               class="w-9 h-9 rounded-lg bg-white/10 text-white flex items-center justify-center hover:bg-la97-red transition-colors"
-              aria-label="Cerrar menÃº">
-              âœ•
+              aria-label="Cerrar menú">
+              ✕
             </button>
           </div>
 
@@ -122,7 +127,7 @@
                 class="block px-4 py-3 rounded-xl text-la97-gray hover:bg-white/10 hover:text-white transition-colors">INICIO</a>
             </li>
             <li><a href="./programacion.html"
-                class="block px-4 py-3 rounded-xl bg-la97-red text-white hover:bg-la97-red/90 transition-colors">PROGRAMACIÃ“N
+                class="block px-4 py-3 rounded-xl bg-la97-red text-white hover:bg-la97-red/90 transition-colors">PROGRAMACIÓN
                 OFICIAL</a></li>
             <li><a href="./publicita-ya.html"
                 class="block px-4 py-3 rounded-xl text-la97-gray hover:bg-white/10 hover:text-white transition-colors">PRODUCTOS
@@ -151,10 +156,10 @@
   </div>
 
   <!-- TOP INSTITUTIONAL HEADER -->
-  <header class="bg-la97-navy/80 backdrop-blur-xl sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
+  <header class="bg-la97-navy/95 sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
     <div class="w-full px-6 lg:px-12 xl:px-16 py-3.5 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <button type="button" id="drawer-open" aria-label="Abrir menÃº de navegaciÃ³n" aria-expanded="false"
+        <button type="button" id="drawer-open" aria-label="Abrir menú de navegación" aria-expanded="false"
           aria-controls="drawer"
           class="lg:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-la97-red text-white flex items-center justify-center transition-colors cursor-pointer">
           <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3"
@@ -175,20 +180,20 @@
                 SIEMPRE!</span>
               <span
                 class="bg-white/15 text-white border border-white/20 text-xs font-black px-2 py-0.5 rounded uppercase">RADIO
-                NÂ°1</span>
+                N°1</span>
             </div>
             <div class="text-la97-gray text-xs font-bold tracking-wider uppercase mt-1">
-              97.3 MHz â€¢ MORENO 2976 â€¢ MAR DEL PLATA
+              97.3 MHz • MORENO 2976 • MAR DEL PLATA
             </div>
           </div>
         </a>
       </div>
 
-      <nav aria-label="NavegaciÃ³n principal"
+      <nav aria-label="Navegación principal"
         class="hidden lg:flex items-center gap-7 text-sm font-black uppercase tracking-wider text-la97-gray">
         <a href="./concept-mediakit.html" data-la97-nav class="hover:text-sky-300 transition-colors">Inicio</a>
-        <a href="./programacion.html" data-la97-nav class="text-la97-red transition-colors">ProgramaciÃ³n</a>
-        <a href="./publicita-ya.html" data-la97-nav class="hover:text-sky-300 transition-colors">PublicitÃ¡ Ya!</a>
+        <a href="./programacion.html" data-la97-nav class="text-la97-red transition-colors">Programación</a>
+        <a href="./publicita-ya.html" data-la97-nav class="hover:text-sky-300 transition-colors">Publicitá Ya!</a>
         <a href="./contacto.html" data-la97-nav class="hover:text-sky-300 transition-colors">Contacto</a>
       </nav>
 
@@ -203,28 +208,74 @@
   </header>
 
   <main id="main-content" class="flex-1 w-full">
+    <style>
+      .la97-prog-banner {
+        background: linear-gradient(105deg, rgba(11, 22, 38, 0.96) 0%, rgba(17, 38, 66, 0.92) 55%, rgba(10, 20, 34, 0.97) 100%);
+      }
+      .la97-prog-photo-inner img {
+        object-position: 50% 46%;
+      }
+      .la97-prog-row:not(.is-on-air) .la97-prog-actions {
+        display: none !important;
+      }
+      @keyframes la97WaveFlow {
+        0% { transform: translate3d(0, 0, 0); opacity: 0.28; }
+        50% { transform: translate3d(110px, 0, 0); opacity: 0.46; }
+        100% { transform: translate3d(220px, 0, 0); opacity: 0.28; }
+      }
+      .la97-prog-row.is-on-air::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -220px;
+        right: 0;
+        pointer-events: none;
+        z-index: 0;
+        will-change: transform, opacity;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cg stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='10' y1='76' x2='10' y2='84'/%3E%3Cline x1='20' y1='70' x2='20' y2='90'/%3E%3Cline x1='30' y1='60' x2='30' y2='100'/%3E%3Cline x1='40' y1='46' x2='40' y2='114'/%3E%3Cline x1='50' y1='32' x2='50' y2='128'/%3E%3Cline x1='60' y1='48' x2='60' y2='112'/%3E%3Cline x1='70' y1='62' x2='70' y2='98'/%3E%3Cline x1='80' y1='72' x2='80' y2='88'/%3E%3Cline x1='90' y1='64' x2='90' y2='96'/%3E%3Cline x1='100' y1='52' x2='100' y2='108'/%3E%3Cline x1='110' y1='38' x2='110' y2='122'/%3E%3Cline x1='120' y1='54' x2='120' y2='106'/%3E%3Cline x1='130' y1='68' x2='130' y2='92'/%3E%3Cline x1='140' y1='74' x2='140' y2='86'/%3E%3Cline x1='150' y1='64' x2='150' y2='96'/%3E%3Cline x1='160' y1='48' x2='160' y2='112'/%3E%3Cline x1='170' y1='34' x2='170' y2='126'/%3E%3Cline x1='180' y1='50' x2='180' y2='110'/%3E%3Cline x1='190' y1='64' x2='190' y2='96'/%3E%3Cline x1='200' y1='72' x2='200' y2='88'/%3E%3Cline x1='210' y1='76' x2='210' y2='84'/%3E%3C/g%3E%3C/svg%3E");
+        background-position: 0 center;
+        background-size: 220px 100%;
+        background-repeat: repeat-x;
+        animation: la97WaveFlow 6s linear infinite;
+      }
+      @media (min-width: 640px) {
+        .la97-prog-banner {
+          height: 164px;
+        }
+        .la97-prog-photo-frame {
+          clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(56, 189, 248, 0.4) 50%, rgba(255, 255, 255, 0.15) 100%);
+          padding: 0 0 0 2px;
+          height: 100%;
+        }
+        .la97-prog-photo-inner {
+          clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+      }
+    </style>
     <section id="programacion-oficial" class="w-full px-6 lg:px-12 xl:px-16 py-12 lg:py-16 text-white">
 
       <!-- Open Editorial Header (matching other pages) -->
       <div class="mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div class="max-w-3xl">
-          <span class="text-xs font-black uppercase tracking-widest text-sky-300">CONTENIDO Y REALIZACIÃ“N 100%
+          <span class="text-xs font-black uppercase tracking-widest text-sky-300">CONTENIDO Y REALIZACIÓN 100%
             LOCAL</span>
           <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase mt-1.5">
-            PROGRAMACIÃ“N
+            PROGRAMACIÓN
           </h1>
           <p class="text-sm sm:text-base text-la97-gray mt-2 leading-relaxed">
-            Una programaciÃ³n con identidad local, producida desde nuestros estudios en Mar del Plata y presente durante
+            Una programación con identidad local, producida desde nuestros estudios en Mar del Plata y presente durante
             las 24 horas.
           </p>
         </div>
 
-        <img src="./tema-la97/assets/img/radiologo_min.png" alt="La 97! FM 97.3"
+        <img src="./tema-la97/assets/img/radiologo_min.webp" alt="La 97! FM 97.3"
           class="hidden sm:block w-24 h-24 rounded-full object-cover shadow-xl shrink-0">
       </div>
 
       <!-- Day Filter Tabs -->
-      <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filtrar programaciÃ³n por dÃ­a">
+      <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Filtrar programación por día">
         <button type="button" data-sched-tab="all"
           class="sched-tab-btn bg-white/15 text-white border border-white/20 text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
           Toda la Semana
@@ -235,7 +286,7 @@
         </button>
         <button type="button" data-sched-tab="sabado"
           class="sched-tab-btn bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
-          SÃ¡bado
+          Sábado
         </button>
         <button type="button" data-sched-tab="domingo"
           class="sched-tab-btn bg-white/10 hover:bg-white/20 text-white text-xs font-black uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
@@ -250,7 +301,7 @@
         <div data-sched-block="semana" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-3 mk-glass text-white rounded-2xl p-6 border-t-4 border-t-la97-blue lg:sticky lg:top-28">
             <h2 class="text-2xl sm:text-3xl font-black uppercase leading-tight">Lunes a Viernes</h2>
-            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">24 HS EN VIVO â€¢ 97.3 MHz</p>
+            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">24 HS EN VIVO • 97.3 MHz</p>
           </div>
           <div class="lg:col-span-9 space-y-3">
             <div class="mk-sched-row la97-prog-row la97-prog-banner rounded-2xl overflow-hidden flex flex-col sm:flex-row sm:items-stretch justify-between transition-all border border-white/15 shadow-xl relative" data-days="1,2,3,4,5" data-start="6" data-end="9">
@@ -269,9 +320,9 @@
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Marina Gorosito</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Todo lo que necesitÃ¡s saber para estar bien informado, acompaÃ±ado de clÃ¡sicos cargados de energÃ­a.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Todo lo que necesitás saber para estar bien informado, acompañado de clásicos cargados de energía.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/marisa.webp" alt="Marina Gorosito" title="Marina Gorosito" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -295,9 +346,9 @@
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Eugenia Martinez y Christian Carballo</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 Ã©xitos mÃ¡s votados, Â¡arriba la energÃ­a! A jugar y divertirnos.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 éxitos más votados, ¡arriba la energía! A jugar y divertirnos.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/christian.webp" alt="Eugenia Martinez y Christian Carballo" title="Eugenia Martinez y Christian Carballo" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -314,16 +365,16 @@
                   <span class="la97-prog-actions inline-flex items-center"></span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
-                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">MÃºsica Express</h3>
-                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/musicaexpress.jpg" alt="MÃºsica Express" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Música Express</h3>
+                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/musicaexpress.jpg" alt="Música Express" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Gerardo Reboredo</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es mÃ¡s entretenida cuando escuchamos mÃºsica juntos y participamos por premios increÃ­bles.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es más entretenida cuando escuchamos música juntos y participamos por premios increíbles.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/gerardo.webp" alt="Gerardo Reboredo" title="Gerardo Reboredo" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -347,9 +398,9 @@
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Pablo Larsen</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La compaÃ±Ã­a ideal para finalizar la jornada con El Regreso, las 10 mÃ¡s votadas del Top Ten y la selecciÃ³n de La Noche.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La compañía ideal para finalizar la jornada con El Regreso, las 10 más votadas del Top Ten y la selección de La Noche.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/pablolarsen.webp" alt="Pablo Larsen" title="Pablo Larsen" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -359,11 +410,11 @@
           </div>
         </div>
 
-        <!-- SÃBADO -->
+        <!-- SÁBADO -->
         <div data-sched-block="sabado" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-6 border-t border-white/15">
           <div class="lg:col-span-3 mk-glass text-white rounded-2xl p-6 border-t-4 border-t-la97-red lg:sticky lg:top-28">
-            <h2 class="text-2xl sm:text-3xl font-black uppercase leading-tight">SÃ¡bado</h2>
-            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">FIN DE SEMANA â€¢ 97.3 MHz</p>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase leading-tight">Sábado</h2>
+            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">FIN DE SEMANA • 97.3 MHz</p>
           </div>
           <div class="lg:col-span-9 space-y-3">
             <div class="mk-sched-row la97-prog-row mk-glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-all" data-days="6" data-start="0" data-end="7">
@@ -374,7 +425,7 @@
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">00 A 07HS.</span>
                     </div>
                   <h3 class="text-lg sm:text-xl font-black text-white leading-snug">La Trasnoche de La 97!</h3>
-                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">La mejor mÃºsica para acompaÃ±arte.</p>
+                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">La mejor música para acompañarte.</p>
                 </div>
               </div>
             </div>
@@ -388,16 +439,16 @@
                   <span class="la97-prog-actions inline-flex items-center"></span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
-                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">SuperclÃ¡sicos</h3>
-                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/superclasicos.jpg" alt="SuperclÃ¡sicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Superclásicos</h3>
+                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/superclasicos.jpg" alt="Superclásicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Eugenia Martinez</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Ã‰xitos indiscutibles que jamÃ¡s nos cansamos de escuchar. Un repaso de la mejor mÃºsica desde los 80' en adelante.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Éxitos indiscutibles que jamás nos cansamos de escuchar. Un repaso de la mejor música desde los 80' en adelante.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/eugenia.webp" alt="Eugenia Martinez" title="Eugenia Martinez" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -421,9 +472,9 @@
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Eugenia Martinez</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 Ã©xitos mÃ¡s votados. Â¡Arriba la energÃ­a! Â¡LlegÃ³ el fin de semana! Â¡A distendernos, jugando y bailando!</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">El listado de los 40 éxitos más votados. ¡Arriba la energía! ¡Llegó el fin de semana! ¡A distendernos, jugando y bailando!</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/eugenia.webp" alt="Eugenia Martinez" title="Eugenia Martinez" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -440,17 +491,20 @@
                   <span class="la97-prog-actions inline-flex items-center"></span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
-                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">MÃºsica Express de Fin de Semana</h3>
-                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/musicaexpress.jpg" alt="MÃºsica Express de Fin de Semana" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Música Express de Fin de Semana</h3>
+                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/musicaexpress.jpg" alt="Música Express de Fin de Semana" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Silvana Debenedetti</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es mÃ¡s entretenida cuando escuchamos mÃºsica juntos y participamos por premios increÃ­bles.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">La tarde es más entretenida cuando escuchamos música juntos y participamos por premios increíbles.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-32 sm:h-auto sm:w-48 shrink-0 sm:my-1.5 sm:mr-2">
-                <div class="la97-prog-photo-inner w-full h-full bg-la97-blue/20 flex items-center justify-center text-3xl font-black text-sky-300" title="Espacio para foto de Silvana Debenedetti">SD</div>
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
+                <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
+                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/silvana.webp" alt="Silvana Debenedetti" title="Silvana Debenedetti" class="w-full h-full object-cover">
+                  <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -460,7 +514,7 @@
         <div data-sched-block="domingo" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-6 border-t border-white/15">
           <div class="lg:col-span-3 mk-glass text-white rounded-2xl p-6 border-t-4 border-t-la97-blue lg:sticky lg:top-28">
             <h2 class="text-2xl sm:text-3xl font-black uppercase leading-tight">Domingo</h2>
-            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">CLÃSICOS & COMPAÃ‘ÃA</p>
+            <p class="text-xs font-bold text-sky-300 uppercase tracking-wider mt-1">CLÁSICOS & COMPAÑÍA</p>
           </div>
           <div class="lg:col-span-9 space-y-3">
             <div class="mk-sched-row la97-prog-row la97-prog-banner rounded-2xl overflow-hidden flex flex-col sm:flex-row sm:items-stretch justify-between transition-all border border-white/15 shadow-xl relative" data-days="0" data-start="8" data-end="15">
@@ -472,16 +526,16 @@
                   <span class="la97-prog-actions inline-flex items-center"></span>
                 </div>
                 <div class="flex items-center gap-3 flex-wrap">
-                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">SuperclÃ¡sicos</h3>
-                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/superclasicos.jpg" alt="SuperclÃ¡sicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
+                  <h3 class="text-xl sm:text-2xl font-black text-white uppercase tracking-tight leading-none">Superclásicos</h3>
+                  <img loading="lazy" decoding="async" src="./tema-la97/assets/img/shows/superclasicos.jpg" alt="Superclásicos" class="w-9 h-9 rounded-full object-cover border-2 border-white/25 shadow-lg shrink-0">
                 </div>
                 <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-300 uppercase tracking-wide mt-1">
                   <span class="text-white/75 font-semibold normal-case">con</span>
                   <span>Marina Gorosito</span>
                 </div>
-                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Disfrutemos juntos de nuestros recuerdos, te proponemos un recorrido por los Ã©xitos desde los 80' en adelante.</p>
+                <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-snug">Disfrutemos juntos de nuestros recuerdos, te proponemos un recorrido por los éxitos desde los 80' en adelante.</p>
               </div>
-              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-auto sm:w-64 md:w-72 shrink-0 sm:my-1.5 sm:mr-2">
+              <div class="la97-prog-photo-frame relative z-10 h-44 sm:h-full sm:w-72 md:w-80 shrink-0">
                 <div class="la97-prog-photo-inner relative w-full h-full overflow-hidden bg-[#0b1626]">
                   <img loading="lazy" decoding="async" src="./tema-la97/assets/img/marisa.webp" alt="Marina Gorosito" title="Marina Gorosito" class="w-full h-full object-cover">
                   <div class="absolute inset-0 bg-gradient-to-r from-[#0b1626]/55 via-transparent to-transparent pointer-events-none"></div>
@@ -497,7 +551,7 @@
                     <span class="text-xs sm:text-sm font-black text-sky-300 tracking-wide">15 A 22HS.</span>
                     </div>
                   <h3 class="text-lg sm:text-xl font-black text-white leading-snug">Top Latino - La Tarde del Domingo</h3>
-                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">Las mejores canciones en espaÃ±ol y la compaÃ±Ã­a ideal para disfrutar la tarde del domingo.</p>
+                  <p class="text-xs sm:text-sm text-la97-gray/90 mt-1.5 leading-relaxed">Las mejores canciones en español y la compañía ideal para disfrutar la tarde del domingo.</p>
                 </div>
               </div>
             </div>
@@ -506,7 +560,7 @@
 
       </div>
 
-      <!-- Commercial Banner Slot in ProgramaciÃ³n (Oculto por defecto hasta que se contrate el espacio) -->
+      <!-- Commercial Banner Slot in Programación (Oculto por defecto hasta que se contrate el espacio) -->
       <div
         class="hidden mt-12 mk-glass rounded-2xl p-5 sm:px-8 sm:py-6 border border-dashed border-white/20 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-4 text-center md:text-left">
@@ -515,14 +569,14 @@
             ESPACIO PUBLICITARIO
           </span>
           <div>
-            <div class="text-sm sm:text-base font-black text-white">AuspiciÃ¡ la ProgramaciÃ³n Oficial de La 97 FM</div>
-            <div class="text-xs text-la97-gray">Banner comercial disponible (970 Ã— 120 px) o auspicio exclusivo de
+            <div class="text-sm sm:text-base font-black text-white">Auspiciá la Programación Oficial de La 97 FM</div>
+            <div class="text-xs text-la97-gray">Banner comercial disponible (970 × 120 px) o auspicio exclusivo de
               programa.</div>
           </div>
         </div>
         <a href="./publicita-ya.html#formulario-publicidad"
           class="bg-la97-blue hover:bg-white hover:text-la97-navy text-white text-xs font-black uppercase tracking-wider px-5 py-2.5 rounded-xl transition-colors shrink-0">
-          PublicitÃ¡ con nosotros â†’
+          Publicitá con nosotros →
         </a>
       </div>
     </section>
@@ -530,14 +584,14 @@
 
   <!-- FOOTER -->
   <footer
-    class="bg-la97-navy/90 backdrop-blur-md border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
+    class="bg-la97-navy/95 border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
     <div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center shrink-0">
           <img src="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png" alt="La 97 FM"
             class="w-full h-full object-contain">
         </div>
-        <span class="font-black uppercase tracking-wider">LA 97 SIEMPRE! â€¢ 97.3 MHz â€¢ MORENO 2976, MAR DEL PLATA</span>
+        <span class="font-black uppercase tracking-wider">LA 97 SIEMPRE! • 97.3 MHz • MORENO 2976, MAR DEL PLATA</span>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <a href="https://www.instagram.com/la97siempre/" target="_blank" rel="noopener"
@@ -552,10 +606,10 @@
       </div>
       <div class="text-la97-gray font-bold flex flex-wrap items-center gap-3">
         <a href="./privacidad.html" data-la97-nav class="hover:text-white transition-colors">Privacidad</a>
-        <span>â€¢</span>
-        <a href="./terminos.html" data-la97-nav class="hover:text-white transition-colors">TÃ©rminos</a>
-        <span>â€¢</span>
-        <span>Â© 2026 La 97 FM</span>
+        <span>•</span>
+        <a href="./terminos.html" data-la97-nav class="hover:text-white transition-colors">Términos</a>
+        <span>•</span>
+        <span>© 2026 La 97 FM</span>
       </div>
     </div>
   </footer>

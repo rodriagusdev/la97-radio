@@ -343,13 +343,13 @@ get_header(); ?>
 
         <!-- 3. Alfajores Marplatenses Reel -->
         <a href="https://www.instagram.com/la97siempre/reel/Df-ri5hJm5U/?hl=en" target="_blank" rel="noopener"
-          class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+          class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
             <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-2.jpg"
               alt="Mención histórica a La 97! en Alfajores Marplatenses"
               class="w-full h-full object-cover sepia-[.15] group-hover:sepia-0 group-hover:scale-105 transition-all duration-500">
             <span
-              class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/70 backdrop-blur-md text-la97-yellow flex items-center justify-center border border-white/15">
+              class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/85 text-la97-yellow flex items-center justify-center border border-white/15">
               <i class="ph-fill ph-play text-xs"></i>
             </span>
           </div>
@@ -362,7 +362,7 @@ get_header(); ?>
 
         <!-- 4. @tutedelacroix -->
         <a href="https://www.instagram.com/la97siempre/p/Df-SIghFM8v/?hl=en" target="_blank" rel="noopener"
-          class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+          class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
             <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-3.jpg"
               alt="Publicación de @la97siempre con @tutedelacroix"
@@ -377,7 +377,7 @@ get_header(); ?>
 
         <!-- 5. Mar del Plata -->
         <a href="https://www.instagram.com/la97siempre/p/Df9q-etJaGD/?hl=en" target="_blank" rel="noopener"
-          class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+          class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:-rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
             <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-4.jpg"
               alt="La 97! en Mar del Plata"
@@ -392,7 +392,7 @@ get_header(); ?>
 
         <!-- 6. Taylor Swift CMA Awards -->
         <a href="https://www.instagram.com/la97siempre/p/Df7andtEZyr/?hl=en" target="_blank" rel="noopener"
-          class="group relative bg-white/[0.04] backdrop-blur-md rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
+          class="group relative bg-[#162233]/90 rounded-2xl p-3 pb-4 border border-white/15 hover:border-white/35 hover:rotate-1 transition-all duration-300 flex flex-col justify-between gap-3 shadow-lg">
           <div class="relative aspect-[4/5] rounded-xl overflow-hidden border border-white/10">
             <img loading="lazy" decoding="async" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/ig/post-6.jpg"
               alt="Taylor Swift en los CMA Awards - La 97!"
@@ -690,7 +690,7 @@ get_header(); ?>
          SECTION 6: TESTIMONIOS REALES & NUBE CONCEPTUAL (Page 11 of Media Kit)
          =================================================================== -->
   <section
-    class="relative overflow-hidden w-full px-6 lg:px-12 xl:px-16 py-16 bg-black/35 backdrop-blur-sm text-white border-t border-white/10">
+    class="relative overflow-hidden w-full px-6 lg:px-12 xl:px-16 py-16 bg-[#101824]/95 text-white border-t border-white/10">
     <!-- Subtle Diagonal Brand Stripes Backdrop (Media Kit Visual Identity) -->
     <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 overflow-hidden opacity-[0.12]">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" class="w-full h-full">
@@ -789,7 +789,7 @@ get_header(); ?>
          (Oculto por defecto; activar cuando un anunciante contrate el espacio)
          =================================================================== -->
   <section aria-label="Banners comerciales"
-    class="hidden w-full px-6 lg:px-12 xl:px-16 py-10 bg-la97-navy/55 backdrop-blur-sm text-white border-t border-white/10">
+    class="hidden w-full px-6 lg:px-12 xl:px-16 py-10 bg-la97-navy/95 text-white border-t border-white/10">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div
         class="mk-glass rounded-2xl p-5 border border-dashed border-white/25 flex items-center justify-between gap-4">

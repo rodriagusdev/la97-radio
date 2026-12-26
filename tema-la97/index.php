@@ -24,7 +24,7 @@ get_header(); ?>
         get_template_directory_uri() . '/assets/img/ig/post-1.jpg',
         get_template_directory_uri() . '/assets/img/ig/post-2.jpg',
         get_template_directory_uri() . '/assets/img/ig/post-3.jpg',
-        get_template_directory_uri() . '/assets/img/radiologo.png'
+        get_template_directory_uri() . '/assets/img/radiologo.webp'
     );
     $index = 0;
 

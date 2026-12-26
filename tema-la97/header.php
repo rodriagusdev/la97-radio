@@ -9,14 +9,31 @@
 <head>
   <meta charset="<?php bloginfo('charset'); ?>">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Escuchá La 97! FM 97.3, radio de Mar del Plata. Música, entretenimiento, programación en vivo y soluciones de publicidad para empresas y marcas.">
+  <?php
+  if (is_front_page()) {
+      $la97_desc = 'Escuchá La 97! FM 97.3 en vivo las 24 hs desde Mar del Plata. Música, programación local, comunidad y soluciones de publicidad radial.';
+  } elseif (is_page('programacion')) {
+      $la97_desc = 'Programación oficial de La 97! FM 97.3 en Mar del Plata: horarios, programas en vivo y locutores de lunes a domingo.';
+  } elseif (is_page('publicita-ya')) {
+      $la97_desc = 'Publicitá tu marca en La 97! FM 97.3: servicio integral omnicanal con tanda publicitaria, productos en vivo, experiencias y redes sociales.';
+  } elseif (is_page('contacto')) {
+      $la97_desc = 'Contacto comercial y estudios de La 97! FM 97.3 en Mar del Plata (Moreno 2976) y representantes comerciales en Buenos Aires (CABA).';
+  } elseif (is_page('privacidad')) {
+      $la97_desc = 'Política de privacidad y tratamiento de datos de La 97! FM 97.3 Mar del Plata.';
+  } elseif (is_page('terminos')) {
+      $la97_desc = 'Términos y condiciones de uso del sitio web y transmisión en vivo de La 97! FM 97.3.';
+  } elseif (is_404()) {
+      $la97_desc = 'Página no encontrada en La 97! FM 97.3. Volvé al inicio o escuchá nuestra transmisión en vivo.';
+  } else {
+      $la97_desc = has_excerpt() ? wp_strip_all_tags(get_the_excerpt()) : 'La 97! FM 97.3 — La radio más escuchada de Mar del Plata. Programación en vivo las 24 hs.';
+  }
+  ?>
+  <meta name="description" content="<?php echo esc_attr($la97_desc); ?>">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="La 97 FM — 97.3 MHz">
   <meta property="og:title" content="<?php echo esc_attr(wp_get_document_title()); ?>">
-  <meta property="og:description"
-    content="Escuchá La 97 FM en vivo las 24 hs. Conectamos generaciones en el 97.3 MHz de Mar del Plata.">
+  <meta property="og:description" content="<?php echo esc_attr($la97_desc); ?>">
   <meta property="og:image" content="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png">
@@ -57,7 +74,8 @@
   </script>
   <!-- TailwindCSS Play CDN (Exact 5-color system from DESIGN.md) -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <script>
     tailwind.config = {
       theme: {
@@ -104,8 +122,6 @@
         url('<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/background.webp');
       background-size: cover;
       background-position: center;
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.28) 88%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 0%, #000 50%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.28) 88%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
@@ -115,10 +131,9 @@
       position: absolute;
       inset: 0;
       background-image:
+        linear-gradient(to bottom, transparent 45%, rgba(27, 38, 54, 0.72) 76%, #1b2636 100%),
         linear-gradient(125deg, transparent 42%, rgba(39, 53, 71, 0.22) 42.2%, rgba(39, 53, 71, 0.22) 72%, transparent 72.2%),
         linear-gradient(215deg, transparent 58%, rgba(244, 183, 13, 0.1) 58.2%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-      mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -151,9 +166,7 @@
 
     /* Glassmorphism Panels matching Concept HUD Brand */
     .mk-glass {
-      background: linear-gradient(135deg, rgba(39, 53, 71, 0.80) 0%, rgba(22, 32, 46, 0.90) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, rgba(28, 41, 58, 0.92) 0%, rgba(16, 25, 38, 0.96) 100%);
       border: 1px solid rgba(3, 102, 162, 0.55);
       box-shadow:
         0 20px 50px rgba(0, 0, 0, 0.45),
@@ -189,14 +202,13 @@
         radial-gradient(circle at 50% 50%, rgba(3, 102, 162, 0.28) 0%, transparent 55%),
         radial-gradient(circle at 35% 60%, rgba(226, 5, 29, 0.14) 0%, transparent 50%),
         #0c121c;
-      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), filter 0.48s ease;
-      will-change: opacity, transform, filter;
+      transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
     }
 
     #la97IntroSplash.is-leaving {
       opacity: 0;
       transform: scale(1.07);
-      filter: blur(10px);
       pointer-events: none;
     }
 
@@ -236,12 +248,10 @@
       0% {
         opacity: 0;
         transform: scale(0.86);
-        filter: blur(12px);
       }
       100% {
         opacity: 1;
         transform: scale(1);
-        filter: blur(0px);
       }
     }
 
@@ -253,28 +263,30 @@
 
     /* "Llegada del Salvador" cinematic entrance for TU RADIO, TU MÚSICA */
     .la97-salvador-entrance {
-      animation: la97Salvador 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+      animation: la97Salvador 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+      will-change: opacity, transform;
     }
 
     @keyframes la97Salvador {
       0% {
         opacity: 0;
-        transform: translateY(-24px) scale(1.08);
-        filter: blur(10px);
-        letter-spacing: 0.14em;
-        text-shadow: 0 0 40px rgba(244, 183, 13, 0.9), 0 0 80px rgba(255, 255, 255, 0.8);
-      }
-      60% {
-        opacity: 1;
-        filter: blur(0px);
-        text-shadow: 0 0 28px rgba(255, 255, 255, 0.65), 0 0 50px rgba(56, 189, 248, 0.4);
+        transform: translateY(-20px) scale(1.06);
       }
       100% {
         opacity: 1;
         transform: translateY(0) scale(1);
-        filter: blur(0px);
-        letter-spacing: -0.025em;
-        text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.scroll-smooth { scroll-behavior: auto !important; }
+      #la97IntroSplash { display: none !important; }
+      .animate-spin,
+      .animate-pulse,
+      .animate-bounce,
+      .la97-savior-text,
+      .la97-prog-row.is-on-air::before {
+        animation: none !important;
       }
     }
   </style>
@@ -288,13 +300,17 @@
   <!-- Home Page Modern Intro Splash (<= 1.5s, logo-only) -->
   <div id="la97IntroSplash" aria-hidden="true">
     <div class="la97-cinema-wrap">
-      <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo.png" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
+      <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo.webp" alt="La 97! FM 97.3" fetchpriority="high" class="la97-cinema-logo">
     </div>
   </div>
   <script>
     (function () {
       var splash = document.getElementById('la97IntroSplash');
       if (!splash) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        splash.style.display = 'none';
+        return;
+      }
       var dismiss = function () {
         if (!splash || splash.classList.contains('is-leaving')) return;
         splash.classList.add('is-leaving');
@@ -369,7 +385,7 @@
   <!-- =====================================================================
        TOP INSTITUTIONAL HEADER (Inspired by Page 1 Top Band + Floating Circle Logo)
        ===================================================================== -->
-  <header class="bg-la97-navy/80 backdrop-blur-xl sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
+  <header class="bg-la97-navy/95 sticky top-0 z-40 border-b-2 border-la97-blue/60 shadow-xl w-full">
     <div class="w-full px-6 lg:px-12 xl:px-16 py-3.5 flex items-center justify-between gap-4">
       <!-- Left Mobile Trigger + Brand -->
       <div class="flex items-center gap-3.5">

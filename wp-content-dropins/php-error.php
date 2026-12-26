@@ -193,7 +193,7 @@ if ( ! headers_sent() ) {
 
     <div style="max-width:960px;width:100%;margin:auto;position:relative;z-index:5;text-align:center;display:flex;flex-direction:column;align-items:center;">
       <div style="background:#ffffff;border-radius:22px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(0,0,0,0.45), 0 0 0 5px rgba(56,189,248,0.22);margin-bottom:22px;position:relative;">
-        <img src="/wp-content/themes/tema-la97/assets/img/radiologo.png" alt="La 97 FM 97.3 MHz" style="height:80px;width:auto;max-width:220px;object-fit:contain;display:block;margin:0;border:none;" onerror="this.style.display='none';document.getElementById('la97LogoFallback').style.display='block';">
+        <img src="/wp-content/themes/tema-la97/assets/img/radiologo.webp" alt="La 97 FM 97.3 MHz" style="height:80px;width:auto;max-width:220px;object-fit:contain;display:block;margin:0;border:none;" onerror="this.style.display='none';document.getElementById('la97LogoFallback').style.display='block';">
         <span id="la97LogoFallback" style="display:none;font-size:28px;font-weight:900;color:#072152;letter-spacing:-0.03em;padding:6px 14px;">LA 97! <span style="color:#e51b24;">97.3</span></span>
       </div>
 

@@ -5,11 +5,11 @@
  */
 ?>
   <footer
-    class="bg-la97-navy/90 backdrop-blur-md border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
+    class="bg-la97-navy/95 border-t-2 border-la97-blue/60 text-white w-full px-6 lg:px-12 xl:px-16 py-8">
     <div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center shrink-0">
-          <img src="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png" alt="La 97 FM"
+          <img src="https://la97.com.ar/wp-content/uploads/2025/01/logo97-ws2.png" alt="La 97 FM" width="36" height="36"
             class="w-full h-full object-contain">
         </div>
         <span class="font-black uppercase tracking-wider">LA 97 SIEMPRE! • 97.3 MHz • MORENO 2976, MAR DEL PLATA</span>

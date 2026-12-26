@@ -45,7 +45,7 @@ get_header(); ?>
               <div class="flex items-center justify-between gap-3 mb-6">
                 <span class="bg-la97-blue text-white text-xs font-black px-3 py-1 rounded uppercase">SEDE
                   CENTRAL LA 97</span>
-                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo_min.png" alt="La 97! FM 97.3"
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/radiologo_min.webp" alt="La 97! FM 97.3" width="56" height="56"
                   class="w-14 h-14 rounded-full object-cover shadow-md shrink-0">
               </div>
               <h2 class="text-2xl font-black text-white uppercase">MAR DEL PLATA</h2>
@@ -94,7 +94,7 @@ get_header(); ?>
             <div>
               <div class="flex items-center justify-between gap-3 mb-6">
                 <span class="bg-la97-blue text-white text-xs font-black px-3 py-1 rounded uppercase">VOCACIÓN S.R.L.</span>
-                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/vocacionsrl.png" alt="Vocación S.R.L."
+                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/vocacionsrl.webp" alt="Vocación S.R.L." width="56" height="56"
                   class="w-14 h-14 rounded-full object-contain shadow-md shrink-0">
               </div>
               <h2 class="text-2xl font-black text-white uppercase">Representantes en <span class="text-sky-300">CABA</span></h2>
